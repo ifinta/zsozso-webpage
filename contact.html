@@ -21,6 +21,7 @@
       border-bottom-left-radius: 0;
     }
     .contact-accordion .contact-teaser {
+      display: block;
       background-color: #b2ebf2;
       color: #004d40;
       padding: 0 1.25rem 0.75rem 1.25rem;
@@ -33,7 +34,7 @@
       border-bottom-left-radius: var(--bs-accordion-inner-border-radius);
     }
     .contact-accordion .accordion-header:has(.accordion-button:not(.collapsed)) .contact-teaser {
-      display: none;
+      display: none !important;
     }
     .contact-accordion .accordion-body {
       color: #004d40;
@@ -68,7 +69,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBitcointalk" aria-expanded="false" aria-controls="collapseBitcointalk">
           <strong>Bitcointalk</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org announcement</a>
         </span>
       </h2>
@@ -87,7 +88,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBsky" aria-expanded="false" aria-controls="collapseBsky">
           <strong>bsky.app</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profile</a>
         </span>
       </h2>
@@ -106,7 +107,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiscord" aria-expanded="false" aria-controls="collapseDiscord">
           <strong>Discord</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Join Stellar Dev Discord</a> &mdash; to reach me and the Stellar Dev Community if you have serious technical hints, questions, ...
         </span>
       </h2>
@@ -125,7 +126,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGithub" aria-expanded="false" aria-controls="collapseGithub">
           <strong>GitHub</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">The repo' of this webpage</a>
         </span>
       </h2>
@@ -153,7 +154,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAbout" aria-expanded="false" aria-controls="collapseAbout">
           <strong>About us</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           The content of our official <a class="link-dark" href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a>
         </span>
       </h2>
@@ -181,7 +182,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHuBitcointalk" aria-expanded="false" aria-controls="collapseHuBitcointalk">
           <strong>Bitcointalk</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org bejelentés</a>
         </span>
       </h2>
@@ -200,7 +201,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHuBsky" aria-expanded="false" aria-controls="collapseHuBsky">
           <strong>bsky.app</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profil</a>
         </span>
       </h2>
@@ -219,7 +220,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHuDiscord" aria-expanded="false" aria-controls="collapseHuDiscord">
           <strong>Discord</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Csatlakozz a Stellar Dev Discordhoz</a> &mdash; itt elérsz engem és a Stellar fejlesztői közösséget, ha komoly technikai észrevételed, kérdésed van, ...
         </span>
       </h2>
@@ -238,7 +239,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHuGithub" aria-expanded="false" aria-controls="collapseHuGithub">
           <strong>GitHub</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           <a class="link-dark" href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">Ennek a weboldalnak a repója</a>
         </span>
       </h2>
@@ -266,7 +267,7 @@
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHuAbout" aria-expanded="false" aria-controls="collapseHuAbout">
           <strong>Rólunk</strong>
         </button>
-        <span class="contact-teaser d-block">
+        <span class="contact-teaser">
           Hivatalos <a class="link-dark" href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a> fájlunk tartalma
         </span>
       </h2>
