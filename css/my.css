@@ -1,9 +1,16 @@
+html {
+  background-color: #000;
+  --bs-body-bg: transparent;
+}
+
 body {
   margin: 30px;
   padding-top: 110px;
+  min-height: 100vh;
   position: relative;
-  background-color: black;
+  background-color: transparent;
   color: #b2dfdb;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 body::before {
@@ -26,21 +33,187 @@ h4 { color: #80cbc4; }
 a { color: #80d8ff; }
 a:hover { color: #b3e5fc; }
 
+/* Top navbar (solid black idle; preserves hover & active pill styling) */
+.nav.fixed-top {
+  background-color: #000;
+  text-shadow: none;
+}
+
 .nav-link:hover {
   color: #f22;
   background-color: #c3e2ed;
 }
 
-/* Accordion common styles */
-.accordion-body { background-color: #a8d8ea; }
-.accordion-button.collapsed { background-color: #b2ebf2; }
-.accordion-button:not(.collapsed) { background-color: #80deea; color: #004d40; }
+.badge {
+  text-shadow: none;
+}
+
+/* Unified transparent-idle accordion styles */
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: #80deea;
+  --bs-accordion-active-color: #004d40;
+  --bs-accordion-color: #b2dfdb;
+  --bs-accordion-btn-color: #e0f7fa;
+  --bs-accordion-border-color: rgba(178, 235, 242, 0.35);
+}
+
+.accordion-item {
+  background-color: transparent !important;
+  border-color: rgba(178, 235, 242, 0.35);
+  transition: none;
+}
+
+.accordion-button {
+  transition: none;
+}
+
+.accordion-button.collapsed {
+  background-color: transparent !important;
+  color: #e0f7fa;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.accordion-button.collapsed::after {
+  filter: invert(88%) sepia(14%) saturate(420%) hue-rotate(130deg) brightness(102%);
+  transition: transform 0.2s ease;
+}
+
+/* Teaser-specific layout (only headers containing .contact-teaser or .timeline-teaser) */
+.accordion-header:has(> .contact-teaser, > .timeline-teaser) > .accordion-button.collapsed {
+  padding-bottom: 0.35rem;
+}
+
+.accordion-item:last-of-type > .accordion-header:has(> .contact-teaser, > .timeline-teaser) > .accordion-button.collapsed {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.contact-teaser,
+.timeline-teaser {
+  display: block;
+  background-color: transparent !important;
+  color: #b2dfdb;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  padding: 0 1.25rem 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  transition: none;
+}
+
+.accordion-item:last-of-type > .accordion-header > .contact-teaser,
+.accordion-item:last-of-type > .accordion-header > .timeline-teaser {
+  border-bottom-right-radius: var(--bs-accordion-inner-border-radius);
+  border-bottom-left-radius: var(--bs-accordion-inner-border-radius);
+}
+
+.accordion-header:has(> .accordion-button.collapsed) > .contact-teaser a,
+.accordion-header:has(> .accordion-button.collapsed) > .contact-teaser a.link-dark,
+.accordion-header:has(> .accordion-button.collapsed) > .timeline-teaser a,
+.accordion-header:has(> .accordion-button.collapsed) > .timeline-teaser a.link-dark {
+  color: #80d8ff;
+  text-decoration: underline;
+}
+
+/* Collapsed + Hover (direct header only, so nested accordions never bleed into parent) */
+.accordion-item:not(.disabled) > .accordion-header:hover > .accordion-button.collapsed {
+  background-color: #b2ebf2 !important;
+  color: #004d40;
+  text-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.accordion-item:not(.disabled) > .accordion-header:hover > .accordion-button.collapsed::after {
+  filter: none;
+}
+
+.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser,
+.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser {
+  background-color: #b2ebf2 !important;
+  color: #004d40;
+  text-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser a,
+.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser a.link-dark,
+.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser a,
+.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser a.link-dark {
+  color: #0c463c;
+  text-decoration: underline;
+  text-shadow: none;
+}
+
+.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser a:hover,
+.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser a:hover {
+  color: #d50000;
+}
+
+/* Expanded / default-open (show): lock solid colors regardless of hover/mouseout */
+.accordion-item:has(> .accordion-header > .accordion-button:not(.collapsed)) {
+  background-color: #a8d8ea !important;
+  border-color: #80deea;
+}
+
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .accordion-button {
+  background-color: #80deea !important;
+  color: #004d40;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.accordion-header:has(> .accordion-button:not(.collapsed)):has(> .timeline-teaser) > .accordion-button {
+  padding-bottom: 0.35rem;
+}
+
+/* Teaser behavior when expanded: contact hides, timeline stays visible */
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .contact-teaser {
+  display: none !important;
+}
+
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser {
+  display: block;
+  background-color: #80deea !important;
+  color: #004d40;
+  text-shadow: none;
+}
+
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a,
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a.link-dark {
+  color: #0c463c;
+  text-decoration: underline;
+  text-shadow: none;
+}
+
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a:hover {
+  color: #d50000;
+}
+
+.accordion-body {
+  background-color: #a8d8ea !important;
+  color: #004d40;
+  text-shadow: none;
+}
+
+.accordion-body a {
+  color: #0c463c;
+  text-decoration: underline;
+}
+
+.accordion-body a:hover {
+  color: #d50000;
+}
+
+/* Focus hygiene (no sticky focus shadow on collapse, keep keyboard focus-visible) */
 .accordion-button:focus { box-shadow: none; }
 .accordion-button:focus-visible { box-shadow: 0 0 0 0.2rem rgba(0, 77, 64, 0.25); }
 
-/* Disabled accordion items (pre-history) */
+/* Disabled accordion items (pre-history, timeline) */
 .accordion-item.disabled { pointer-events: none; }
 .accordion-item.disabled > * { opacity: 0.5; }
+.accordion-item.disabled > .accordion-header > .accordion-button.collapsed { padding-bottom: 1rem; }
 
 /* Dark links for use over light backgrounds (e.g. Antarctica image) */
 a.link-dark { color: #0c463c; text-decoration: underline; }
