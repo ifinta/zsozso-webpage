@@ -9,7 +9,7 @@ This product includes software developed by István Finta.
 
 Collaboration Acknowledgements:
 - This software was developed with the assistance of AI-pair programming
-  technologies, including Google Gemini and GitHub Copilot.
+  technologies, including Google Gemini, GitHub Copilot, and Antigravity.
 - Special thanks to the GunDB community and Mark Nadal for the
   underlying decentralized database philosophy.
 
@@ -22,4 +22,4 @@ Image Attributions:
 - A slightly modded with gimp by ifinta to show a slow rotation of our Gaia
 
 Licensed under the MIT Licence (the "License") 
-see LICENCE.txt file in the project root folder also.
+see LICENSE.txt file in the project root folder also.

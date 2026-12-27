@@ -1,3 +1,6 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
 <head>
   <meta charset="utf-8">
   <title>Zsozso-Contact</title>
@@ -8,6 +11,15 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="scss/styles.scss">
   <link rel="stylesheet" href="css/my.css">
+
+  <style>
+    #contactAccordion .accordion-button:not(.collapsed) .contact-teaser {
+      display: none;
+    }
+    #contactAccordion .accordion-body {
+      color: #004d40;
+    }
+  </style>
 
   <meta name="theme-color" content="#fafafa">
 </head>
@@ -24,18 +36,129 @@
     <a class="nav-link active rounded-0">Contact</a>
   </nav>
 
-  <h3>Bitcointalk:</h3>
-  <p><a href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank">bitcointalk.org announcement</a></p>
-  <h3>bsky.app:</h3>
-  <p><a href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank">bsky.app profile</a></p>
-  <h3>Discord:</h3>
-  <p><a href="https://discord.gg/stellardev" target="_blank">Join Stellar Dev Discord</a> - to reach me and the Stellar Dev Community if you have serious technical hints, questions, ...</p>
-  <h3>Github:</h3>
-  <p><a href="https://github.com/ifinta/zsozso-webpage" target="_blank">The repo' of this webpage</a></p>
-  <br/>
-  <p><a href="https://ifinta.github.io/gun-connect" target="_blank">The actual working gun-connect PWA App</a> - under development and test. Actually it using a local testnet at the developer. You can't use it just now. Be patient, please.</p>
-  <p><a href="https://github.com/ifinta/gun-connect" target="_blank">The repo' of this gun-connect PWA App</a> - under development and test</p>
-  <h3>About us:</h3>
-  <p>The content of our official <a href="https://zsozso.info/.well-known/stellar.toml" target="_blank">stellar.toml</a></p>
-  <p><a href="https://ifinta.github.io/profil" target="_blank">About me</a> This is my CV, profil</p>
+  <h3>Contact</h3>
+  <div class="accordion" id="contactAccordion">
+
+    <!-- Bitcointalk -->
+    <div class="accordion-item shadow-sm mb-3" style="border-left: 5px solid #b3e5fc;">
+      <h2 class="accordion-header" id="headingBitcointalk">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBitcointalk" aria-expanded="false" aria-controls="collapseBitcointalk">
+          <span class="d-flex flex-column align-items-start gap-1 pe-3">
+            <strong>Bitcointalk</strong>
+            <span class="contact-teaser small fw-normal">
+              <a class="link-dark" href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">bitcointalk.org announcement</a>
+            </span>
+          </span>
+        </button>
+      </h2>
+      <div id="collapseBitcointalk" class="accordion-collapse collapse" data-bs-parent="#contactAccordion">
+        <div class="accordion-body">
+          <ul class="mb-0">
+            <li><a class="link-dark" href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org announcement</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- bsky.app -->
+    <div class="accordion-item shadow-sm mb-3" style="border-left: 5px solid #90caf9;">
+      <h2 class="accordion-header" id="headingBsky">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBsky" aria-expanded="false" aria-controls="collapseBsky">
+          <span class="d-flex flex-column align-items-start gap-1 pe-3">
+            <strong>bsky.app</strong>
+            <span class="contact-teaser small fw-normal">
+              <a class="link-dark" href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">bsky.app profile</a>
+            </span>
+          </span>
+        </button>
+      </h2>
+      <div id="collapseBsky" class="accordion-collapse collapse" data-bs-parent="#contactAccordion">
+        <div class="accordion-body">
+          <ul class="mb-0">
+            <li><a class="link-dark" href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profile</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discord -->
+    <div class="accordion-item shadow-sm mb-3" style="border-left: 5px solid #64b5f6;">
+      <h2 class="accordion-header" id="headingDiscord">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiscord" aria-expanded="false" aria-controls="collapseDiscord">
+          <span class="d-flex flex-column align-items-start gap-1 pe-3">
+            <strong>Discord</strong>
+            <span class="contact-teaser small fw-normal">
+              <a class="link-dark" href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Join Stellar Dev Discord</a> &mdash; to reach me and the Stellar Dev Community if you have serious technical hints, questions, ...
+            </span>
+          </span>
+        </button>
+      </h2>
+      <div id="collapseDiscord" class="accordion-collapse collapse" data-bs-parent="#contactAccordion">
+        <div class="accordion-body">
+          <ul class="mb-0">
+            <li><a class="link-dark" href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Join Stellar Dev Discord</a> &mdash; to reach me and the Stellar Dev Community if you have serious technical hints, questions, ...</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- GitHub -->
+    <div class="accordion-item shadow-sm mb-3" style="border-left: 5px solid #42a5f5;">
+      <h2 class="accordion-header" id="headingGithub">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGithub" aria-expanded="false" aria-controls="collapseGithub">
+          <span class="d-flex flex-column align-items-start gap-1 pe-3">
+            <strong>GitHub</strong>
+            <span class="contact-teaser small fw-normal">
+              <a class="link-dark" href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">The repo' of this webpage</a>
+            </span>
+          </span>
+        </button>
+      </h2>
+      <div id="collapseGithub" class="accordion-collapse collapse" data-bs-parent="#contactAccordion">
+        <div class="accordion-body">
+          <p class="mb-2"><a class="link-dark" href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">The repo' of this webpage</a></p>
+          <p class="small mb-2">All PWA apps below are currently under active testing (using local/test networks where noted). Be patient, please.</p>
+          <ul class="mb-0">
+            <li><a class="link-dark" href="https://ifinta.github.io/admin/" target="_blank" rel="noopener noreferrer">admin</a> &mdash; Admin &amp; offline log sync PWA (in testing) <span class="badge bg-info text-dark">primary focus</span></li>
+            <li><a class="link-dark" href="https://ifinta.github.io/gun-connect/" target="_blank" rel="noopener noreferrer">gun-connect</a> &mdash; Decentralized GunDB peer &amp; graph PWA (in testing) <span class="badge bg-info text-dark">primary focus</span> (<a class="link-dark" href="https://github.com/ifinta/gun-connect" target="_blank" rel="noopener noreferrer">repo</a>)</li>
+            <li><a class="link-dark" href="https://ifinta.github.io/proof-of-zsozso/" target="_blank" rel="noopener noreferrer">proof-of-zsozso</a> &mdash; Stellar/Soroban time-locked ZSOZSO vault PWA (in testing) <span class="badge bg-info text-dark">primary focus</span></li>
+            <li><a class="link-dark" href="https://ifinta.github.io/git-connect/" target="_blank" rel="noopener noreferrer">git-connect</a> &mdash; Repository sync &amp; Git helper PWA (in testing)</li>
+            <li><a class="link-dark" href="https://ifinta.github.io/merlin/" target="_blank" rel="noopener noreferrer">merlin</a> &mdash; Ecosystem operations &amp; diagnostics PWA (in testing)</li>
+            <li><a class="link-dark" href="https://ifinta.github.io/cyf/" target="_blank" rel="noopener noreferrer">cyf</a> &mdash; Cyberforint (CYF) mint/burn PWA (in testing)</li>
+            <li><a class="link-dark" href="https://ifinta.github.io/mlm/" target="_blank" rel="noopener noreferrer">mlm</a> &mdash; Multi-level networking (Iceberg Protocol) PWA (in testing)</li>
+            <li><a class="link-dark" href="https://ifinta.github.io/sPWA/" target="_blank" rel="noopener noreferrer">sPWA</a> &mdash; Minimal offline-first PWA template (in testing)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- About us -->
+    <div class="accordion-item shadow-sm mb-3" style="border-left: 5px solid #2196f3;">
+      <h2 class="accordion-header" id="headingAbout">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAbout" aria-expanded="false" aria-controls="collapseAbout">
+          <span class="d-flex flex-column align-items-start gap-1 pe-3">
+            <strong>About us</strong>
+            <span class="contact-teaser small fw-normal">
+              The content of our official <a class="link-dark" href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">stellar.toml</a>
+            </span>
+          </span>
+        </button>
+      </h2>
+      <div id="collapseAbout" class="accordion-collapse collapse" data-bs-parent="#contactAccordion">
+        <div class="accordion-body">
+          <ul class="mb-0">
+            <li>The content of our official <a class="link-dark" href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a></li>
+            <li><a class="link-dark" href="https://ifinta.github.io/profil" target="_blank" rel="noopener noreferrer">About me</a> This is my CV, profil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/vendor/modernizr-3.11.2.min.js"></script>
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
 </body>
+
+</html>

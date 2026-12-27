@@ -24,6 +24,7 @@ The architecture and critical logic of this project are the results of human-led
 | [Timeline](https://zsozso.info/timeline.html) | Development milestones from 2024 Q1 to present |
 | [Allocation](https://zsozso.info/allocation.html) | ZSOZSO token distribution (100 billion total supply) |
 | [Whitepaper](https://zsozso.info/whitepaper.html) | Full technical whitepaper — protocol architecture, PID controllers, pruning mechanism |
+| [Pre-History](https://zsozso.info/pre-history.html) | Vortexledger history and evolution (English & Hungarian) |
 | [Open Tasks](https://zsozso.info/opentasks.html) | Current development priorities |
 | [FAQ](https://zsozso.info/faq.html) | Frequently asked questions (Hungarian & English) |
 | [Contact](https://zsozso.info/contact.html) | Community links |
@@ -44,7 +45,6 @@ Total supply: **100,000,000,000 ZSOZSO**
 
 - **bitcointalk.org:** [Bitcointalk announcements](https://bitcointalk.org/index.php?topic=5492539.msg63935024#msg63935024)
 - **ZSOZSO on Stellar Expert:** [View Asset →](https://stellar.expert/explorer/public/asset/ZSOZSO-GDZKLEYJ54QUIEYE4DUUOCIJDUS7R5MDW5MCAB3XTUGPJ3C7SSZJRQUC)
-- **Desktop App:** [zsozso-dioxus](https://zsozso.info/app) — A TEST App': Rust/Dioxus wallet for key management and transaction signing
 - **Bluesky:** [zsozsoonstellar.bsky.social](https://bsky.app/profile/zsozsoonstellar.bsky.social)
 - **Discord:** [Join through a member, this invite not more valid](https://discord.gg/CvsGETXYJH)
 
