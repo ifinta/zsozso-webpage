@@ -35,6 +35,8 @@ a:hover { color: #b3e5fc; }
 .accordion-body { background-color: #a8d8ea; }
 .accordion-button.collapsed { background-color: #b2ebf2; }
 .accordion-button:not(.collapsed) { background-color: #80deea; color: #004d40; }
+.accordion-button:focus { box-shadow: none; }
+.accordion-button:focus-visible { box-shadow: 0 0 0 0.2rem rgba(0, 77, 64, 0.25); }
 
 /* Disabled accordion items (pre-history) */
 .accordion-item.disabled { pointer-events: none; }
