@@ -92,13 +92,21 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
       transition:persist="antarctica-bg"
       transition:animate="none"
       aria-hidden="true"
-      class="pointer-events-none fixed inset-0 -z-10 h-screen w-screen bg-contain bg-center bg-no-repeat"
-      style="background-image: url('/img/antarctica-bg.png');"
-    ></div>
+      class="pointer-events-none fixed inset-0 -z-10 flex h-screen w-screen items-center justify-center"
+    >
+      <img
+        src="/img/antarctica-bg.png"
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="sync"
+        class="pointer-events-none h-full w-full object-contain object-center select-none"
+      />
+    </div>
 
     <Navbar currentLocale={resolvedLocale} currentSlug={slug} />
 
-    <main class="px-[30px] pt-[140px] pb-[30px]">
+    <main class="px-[30px] pb-[30px]">
       <slot />
     </main>
 

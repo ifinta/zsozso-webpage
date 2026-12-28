@@ -274,25 +274,25 @@ a.link-dark:focus {
   filter: none;
 }
 
-.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser,
-.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser {
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .contact-teaser,
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .timeline-teaser {
   background-color: #b2ebf2 !important;
   color: #004d40;
   text-shadow: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser a,
-.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser a.link-dark,
-.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser a,
-.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser a.link-dark {
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .contact-teaser a,
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .contact-teaser a.link-dark,
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .timeline-teaser a,
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .timeline-teaser a.link-dark {
   color: #0c463c;
   text-decoration: underline;
   text-shadow: none;
 }
 
-.accordion-item:not(.disabled) > .accordion-header:hover > .contact-teaser a:hover,
-.accordion-item:not(.disabled) > .accordion-header:hover > .timeline-teaser a:hover {
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .contact-teaser a:hover,
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button.collapsed):hover > .timeline-teaser a:hover {
   color: #d50000;
 }
 
@@ -318,11 +318,14 @@ a.link-dark:focus {
   display: none !important;
 }
 
-.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser {
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser,
+.accordion-item:not(.disabled) > .accordion-header:has(> .accordion-button:not(.collapsed)):hover > .timeline-teaser,
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser:hover {
   display: block;
   background-color: #80deea !important;
-  color: #004d40;
+  color: #004d40 !important;
   text-shadow: none;
+  transition: none;
 }
 
 .accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a,
@@ -332,8 +335,10 @@ a.link-dark:focus {
   text-shadow: none;
 }
 
-.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a:hover {
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a:hover,
+.accordion-header:has(> .accordion-button:not(.collapsed)) > .timeline-teaser a.link-dark:hover {
   color: #d50000;
+  text-decoration: underline;
 }
 
 .accordion-body {
