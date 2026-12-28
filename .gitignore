@@ -7,4 +7,3 @@ deploy
 .cache
 *.tgz
 .astro
-.legacy-html

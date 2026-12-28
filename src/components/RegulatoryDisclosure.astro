@@ -1,8 +1,41 @@
+---
+import type { Locale } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const DISCLOSURE_BY_LOCALE: Record<Locale, { heading: string; body: string }> = {
+  en: {
+    heading: 'Mandatory Regulatory Disclosure:',
+    body: 'The information on this public landing page does not constitute an active offer, solicitation, or invitation to purchase crypto-assets within the European Economic Area. This project has not been approved or reviewed by any centralized competent authority. We are a decentralized and competent P2P authority.',
+  },
+  hu: {
+    heading: 'Kötelező szabályozási nyilatkozat:',
+    body: 'Az ezen a nyilvános nyitóoldalon található információk nem minősülnek kriptoeszközök megvásárlására irányuló aktív ajánlattételnek, felhívásnak vagy meghívásnak az Európai Gazdasági Térségen belül. Ezt a projektet semmilyen központosított illetékes hatóság nem hagyta jóvá és nem vizsgálta felül. Mi egy decentralizált és illetékes P2P hatóság vagyunk.',
+  },
+  de: {
+    heading: 'Pflichtgemäße regulatorische Offenlegung:',
+    body: 'Die Informationen auf dieser öffentlichen Zielseite stellen kein aktives Angebot, keine Aufforderung und keine Einladung zum Kauf von Kryptowerten innerhalb des Europäischen Wirtschaftsraums dar. Dieses Projekt wurde von keiner zentralisierten zuständigen Behörde genehmigt oder geprüft. Wir sind eine dezentrale und kompetente P2P-Instanz.',
+  },
+  es: {
+    heading: 'Divulgación regulatoria obligatoria:',
+    body: 'La información contenida en esta página pública no constituye una oferta activa, solicitud ni invitación para adquirir criptoactivos dentro del Espacio Económico Europeo. Este proyecto no ha sido aprobado ni revisado por ninguna autoridad competente centralizada. Somos una autoridad P2P descentralizada y competente.',
+  },
+  fr: {
+    heading: 'Mention réglementaire obligatoire :',
+    body: 'Les informations figurant sur cette page publique ne constituent pas une offre active, une sollicitation ni une invitation à acheter des crypto-actifs au sein de l’Espace économique européen. Ce projet n’a été ni approuvé ni examiné par une autorité compétente centralisée. Nous sommes une autorité P2P décentralisée et compétente.',
+  },
+};
+
+const content = DISCLOSURE_BY_LOCALE[locale] ?? DISCLOSURE_BY_LOCALE.en;
+---
+
 <div class="regulatory-disclosure">
   <p class="mb-0">
-    <strong>Mandatory Regulatory Disclosure:</strong><br />
-    The information on this public landing page does not constitute an active offer, solicitation, or invitation to
-    purchase crypto-assets within the European Economic Area. This project has not been approved or reviewed by any
-    centralized competent authority. We are a decentralized and competent P2P authority.
+    <strong>{content.heading}</strong><br />
+    {content.body}
   </p>
 </div>

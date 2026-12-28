@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RegulatoryDisclosure from '../RegulatoryDisclosure.astro';
+import { ALLOCATION_CONTENT } from '../../i18n/content/allocation';
 import type { Locale } from '../../i18n/routes';
 
 interface Props {
@@ -8,12 +9,13 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const c = ALLOCATION_CONTENT[locale] ?? ALLOCATION_CONTENT.en;
 ---
 
-<BaseLayout title="Zsozso-Allocation" locale={locale}>
-  <h3>Allocation:</h3>
-  <p>About the early allocation check the saved, well versioned documentation and the actual holders reachable through joined open ledgers...</p>
+<BaseLayout title={c.title} locale={locale}>
+  <h3>{c.heading}</h3>
+  <p>{c.body}</p>
 
-  <RegulatoryDisclosure />
+  <RegulatoryDisclosure locale={locale} />
   <!-- About MiCA, please ask the European Democrazy... -->
 </BaseLayout>

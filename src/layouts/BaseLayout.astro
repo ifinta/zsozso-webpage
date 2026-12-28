@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import {
   LOCALES,
   getLocalePath,
+  getUiStrings,
   parseRoute,
   type Locale,
 } from '../i18n/routes';
@@ -19,7 +20,7 @@ interface Props {
 
 const {
   title = 'Zsozso',
-  description = 'The Iceberg Protocol and ZSOZSO utility token — decentralized hierarchical infrastructure on the Stellar blockchain.',
+  description,
   locale,
   ogImage = '/img/antarctica-bg.png',
   ogType = 'website',
@@ -27,6 +28,7 @@ const {
 
 const parsed = parseRoute(Astro.url.pathname);
 const resolvedLocale: Locale = locale ?? parsed.locale;
+const resolvedDescription = description ?? getUiStrings(resolvedLocale).metaDescription;
 const slug = parsed.slug;
 const alternateSlug = slug === '404' ? '' : slug;
 
@@ -52,7 +54,7 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
     </style>
 
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="theme-color" content="#000000" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
 
@@ -74,7 +76,7 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
     }
 
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
@@ -106,6 +108,8 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
         const incomingNav = event.newDocument.getElementById('site-navbar');
         if (currentNav && incomingNav) {
           currentNav.innerHTML = incomingNav.innerHTML;
+          const incomingAria = incomingNav.getAttribute('aria-label');
+          if (incomingAria) currentNav.setAttribute('aria-label', incomingAria);
         }
       });
     </script>

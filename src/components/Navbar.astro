@@ -3,6 +3,7 @@ import {
   LOCALES,
   getLocalePath,
   getNavItems,
+  getUiStrings,
   parseRoute,
   type Locale,
 } from '../i18n/routes';
@@ -17,13 +18,14 @@ const locale: Locale = Astro.props.currentLocale ?? parsed.locale;
 const slug: string = Astro.props.currentSlug ?? parsed.slug;
 const switchSlug = slug === '404' ? '' : slug;
 const navItems = getNavItems(locale);
+const ui = getUiStrings(locale);
 ---
 
 <nav
   id="site-navbar"
   transition:persist="site-navbar"
   transition:animate="none"
-  aria-label="Primary Navigation"
+  aria-label={ui.primaryNavAria}
   class="fixed top-0 right-0 left-0 z-50 flex flex-wrap items-center justify-between bg-[#000000] [text-shadow:none]"
 >
   <div class="flex flex-wrap items-center">
@@ -43,6 +45,7 @@ const navItems = getNavItems(locale);
         return (
           <a
             href={getLocalePath(locale, item.slug)}
+            data-nav-key={item.key}
             class="block rounded-none px-4 py-2 text-base leading-normal font-normal text-[#0d6efd] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none"
           >
             {item.label}
@@ -53,7 +56,7 @@ const navItems = getNavItems(locale);
   </div>
 
   <div class="flex items-center gap-3 px-3 py-1.5">
-    <div role="group" aria-label="Language switcher" class="flex items-center gap-1">
+    <div role="group" aria-label={ui.langSwitcherAria} class="flex items-center gap-1">
       {
         LOCALES.map((loc) => {
           const isCurrent = loc === locale;
@@ -78,8 +81,9 @@ const navItems = getNavItems(locale);
 
     <span
       class="group relative inline-flex cursor-not-allowed"
+      data-login-wrapper
       tabindex="0"
-      title="Coming soon: Stellar proof-of-zsozso vault login"
+      title={ui.loginTooltip}
       aria-describedby="vault-login-tooltip"
     >
       <button
@@ -89,15 +93,15 @@ const navItems = getNavItems(locale);
         tabindex="-1"
         class="pointer-events-none inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/40 opacity-60 select-none"
       >
-        <span aria-hidden="true">&#128274;</span>
-        <span>Login</span>
+        <span aria-hidden="true">🔒</span>
+        <span data-login-label>{ui.loginLabel}</span>
       </button>
       <span
         id="vault-login-tooltip"
         role="tooltip"
         class="pointer-events-none invisible absolute top-full right-0 z-50 mt-1.5 w-max max-w-xs border border-[#80deea]/40 bg-[#001a16] px-2.5 py-1.5 text-xs font-normal text-[#e0f7fa] opacity-0 shadow-lg transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100"
       >
-        Coming soon: Stellar proof-of-zsozso vault login
+        {ui.loginTooltip}
       </span>
     </span>
   </div>

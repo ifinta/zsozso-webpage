@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Accordion from '../Accordion.astro';
 import AccordionItem from '../AccordionItem.astro';
+import { CONTACT_CONTENT, CONTACT_URLS } from '../../i18n/content/contact';
 import type { Locale } from '../../i18n/routes';
 
 interface Props {
@@ -9,131 +10,65 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const isHu = locale === 'hu';
+const c = CONTACT_CONTENT[locale] ?? CONTACT_CONTENT.en;
 ---
 
-<BaseLayout title="Zsozso-Contact" locale={locale}>
-  {
-    isHu ? (
-      <>
-        <h3>Kapcsolat</h3>
-        <Accordion id="contactAccordion" variant="contact">
-          <AccordionItem id="HuBitcointalk" title="Bitcointalk" borderColor="#b3e5fc" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org bejelentés</a>
-            </Fragment>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org bejelentés</a></li>
-            </ul>
-          </AccordionItem>
+<BaseLayout title={c.title} locale={locale}>
+  <h3>{c.heading}</h3>
+  <Accordion id="contactAccordion" variant="contact">
+    <AccordionItem id="Bitcointalk" title={c.bitcointalk.title} borderColor="#b3e5fc" teaserMode="contact">
+      <Fragment slot="teaser">
+        <a href={CONTACT_URLS.bitcointalk} target="_blank" rel="noopener noreferrer">{c.bitcointalk.linkText}</a>
+      </Fragment>
+      <ul class="mb-0">
+        <li><a class="link-dark" href={CONTACT_URLS.bitcointalk} target="_blank" rel="noopener noreferrer">{c.bitcointalk.linkText}</a></li>
+      </ul>
+    </AccordionItem>
 
-          <AccordionItem id="HuBsky" title="bsky.app" borderColor="#90caf9" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profil</a>
-            </Fragment>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profil</a></li>
-            </ul>
-          </AccordionItem>
+    <AccordionItem id="Bsky" title={c.bsky.title} borderColor="#90caf9" teaserMode="contact">
+      <Fragment slot="teaser">
+        <a href={CONTACT_URLS.bsky} target="_blank" rel="noopener noreferrer">{c.bsky.linkText}</a>
+      </Fragment>
+      <ul class="mb-0">
+        <li><a class="link-dark" href={CONTACT_URLS.bsky} target="_blank" rel="noopener noreferrer">{c.bsky.linkText}</a></li>
+      </ul>
+    </AccordionItem>
 
-          <AccordionItem id="HuDiscord" title="Discord" borderColor="#64b5f6" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Csatlakozz a Stellar Dev Discordhoz</a> &mdash; itt elérsz engem és a Stellar fejlesztői közösséget, ha komoly technikai észrevételed, kérdésed van, ...
-            </Fragment>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Csatlakozz a Stellar Dev Discordhoz</a> &mdash; itt elérsz engem és a Stellar fejlesztői közösséget, ha komoly technikai észrevételed, kérdésed van, ...</li>
-            </ul>
-          </AccordionItem>
+    <AccordionItem id="Discord" title={c.discord.title} borderColor="#64b5f6" teaserMode="contact">
+      <Fragment slot="teaser">
+        <a href={CONTACT_URLS.discord} target="_blank" rel="noopener noreferrer">{c.discord.linkText}</a>{c.discord.afterLink}
+      </Fragment>
+      <ul class="mb-0">
+        <li><a class="link-dark" href={CONTACT_URLS.discord} target="_blank" rel="noopener noreferrer">{c.discord.linkText}</a>{c.discord.afterLink}</li>
+      </ul>
+    </AccordionItem>
 
-          <AccordionItem id="HuGithub" title="GitHub" borderColor="#42a5f5" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">Ennek a weboldalnak a repója</a>
-            </Fragment>
-            <p class="mb-2"><a class="link-dark" href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">Ennek a weboldalnak a repója</a></p>
-            <p class="mb-2 text-[0.875em]">Az alábbi PWA alkalmazások jelenleg aktív tesztelés alatt állnak (helyi/teszthálózatokon, ahol jelezve van). Kérjük, legyetek türelemmel.</p>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://ifinta.github.io/admin/" target="_blank" rel="noopener noreferrer">admin</a> &mdash; Admin és offline naplószinkron PWA (tesztelés alatt) <span class="badge badge-info-dark">elsődleges fókusz</span></li>
-              <li><a class="link-dark" href="https://ifinta.github.io/gun-connect/" target="_blank" rel="noopener noreferrer">gun-connect</a> &mdash; Decentralizált GunDB peer és gráf PWA (tesztelés alatt) <span class="badge badge-info-dark">elsődleges fókusz</span> (<a class="link-dark" href="https://github.com/ifinta/gun-connect" target="_blank" rel="noopener noreferrer">repo</a>)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/proof-of-zsozso/" target="_blank" rel="noopener noreferrer">proof-of-zsozso</a> &mdash; Stellar/Soroban időzáras ZSOZSO trezor PWA (tesztelés alatt) <span class="badge badge-info-dark">elsődleges fókusz</span></li>
-              <li><a class="link-dark" href="https://ifinta.github.io/git-connect/" target="_blank" rel="noopener noreferrer">git-connect</a> &mdash; Repószinkron és Git segéd PWA (tesztelés alatt)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/merlin/" target="_blank" rel="noopener noreferrer">merlin</a> &mdash; Ökoszisztéma-üzemeltetési és diagnosztikai PWA (tesztelés alatt)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/cyf/" target="_blank" rel="noopener noreferrer">cyf</a> &mdash; Cyberforint (CYF) kibocsátó/égető PWA (tesztelés alatt)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/mlm/" target="_blank" rel="noopener noreferrer">mlm</a> &mdash; Többszintű hálózatépítési (Jéghegy Protokoll) PWA (tesztelés alatt)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/sPWA/" target="_blank" rel="noopener noreferrer">sPWA</a> &mdash; Minimális offline-first PWA sablon (tesztelés alatt)</li>
-            </ul>
-          </AccordionItem>
+    <AccordionItem id="Github" title={c.github.title} borderColor="#42a5f5" teaserMode="contact">
+      <Fragment slot="teaser">
+        <a href={CONTACT_URLS.webpageRepo} target="_blank" rel="noopener noreferrer">{c.github.repoLinkText}</a>
+      </Fragment>
+      <p class="mb-2"><a class="link-dark" href={CONTACT_URLS.webpageRepo} target="_blank" rel="noopener noreferrer">{c.github.repoLinkText}</a></p>
+      <p class="mb-2 text-[0.875em]">{c.github.pwaIntro}</p>
+      <ul class="mb-0">
+        <li><a class="link-dark" href={CONTACT_URLS.adminPwa} target="_blank" rel="noopener noreferrer">admin</a>{c.github.adminDesc} <span class="badge badge-info-dark">{c.github.primaryFocusBadge}</span></li>
+        <li><a class="link-dark" href={CONTACT_URLS.gunConnectPwa} target="_blank" rel="noopener noreferrer">gun-connect</a>{c.github.gunConnectDesc} <span class="badge badge-info-dark">{c.github.primaryFocusBadge}</span> (<a class="link-dark" href={CONTACT_URLS.gunConnectRepo} target="_blank" rel="noopener noreferrer">{c.github.repoWord}</a>)</li>
+        <li><a class="link-dark" href={CONTACT_URLS.proofOfZsozsoPwa} target="_blank" rel="noopener noreferrer">proof-of-zsozso</a>{c.github.proofDesc} <span class="badge badge-info-dark">{c.github.primaryFocusBadge}</span></li>
+        <li><a class="link-dark" href={CONTACT_URLS.gitConnectPwa} target="_blank" rel="noopener noreferrer">git-connect</a>{c.github.gitConnectDesc}</li>
+        <li><a class="link-dark" href={CONTACT_URLS.merlinPwa} target="_blank" rel="noopener noreferrer">merlin</a>{c.github.merlinDesc}</li>
+        <li><a class="link-dark" href={CONTACT_URLS.cyfPwa} target="_blank" rel="noopener noreferrer">cyf</a>{c.github.cyfDesc}</li>
+        <li><a class="link-dark" href={CONTACT_URLS.mlmPwa} target="_blank" rel="noopener noreferrer">mlm</a>{c.github.mlmDesc}</li>
+        <li><a class="link-dark" href={CONTACT_URLS.sPwa} target="_blank" rel="noopener noreferrer">sPWA</a>{c.github.sPwaDesc}</li>
+      </ul>
+    </AccordionItem>
 
-          <AccordionItem id="HuAbout" title="Rólunk" borderColor="#2196f3" teaserMode="contact">
-            <Fragment slot="teaser">
-              Hivatalos <a href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a> fájlunk tartalma
-            </Fragment>
-            <ul class="mb-0">
-              <li>Hivatalos <a class="link-dark" href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a> fájlunk tartalma</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/profil" target="_blank" rel="noopener noreferrer">Rólam</a> &mdash; Ez az önéletrajzom, profilom</li>
-            </ul>
-          </AccordionItem>
-        </Accordion>
-      </>
-    ) : (
-      <>
-        <h3>Contact</h3>
-        <Accordion id="contactAccordion" variant="contact">
-          <AccordionItem id="EnBitcointalk" title="Bitcointalk" borderColor="#b3e5fc" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org announcement</a>
-            </Fragment>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://bitcointalk.org/index.php?topic=5492539.0" target="_blank" rel="noopener noreferrer">bitcointalk.org announcement</a></li>
-            </ul>
-          </AccordionItem>
-
-          <AccordionItem id="EnBsky" title="bsky.app" borderColor="#90caf9" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profile</a>
-            </Fragment>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://bsky.app/profile/zsozsoonstellar.bsky.social" target="_blank" rel="noopener noreferrer">bsky.app profile</a></li>
-            </ul>
-          </AccordionItem>
-
-          <AccordionItem id="EnDiscord" title="Discord" borderColor="#64b5f6" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Join Stellar Dev Discord</a> &mdash; to reach me and the Stellar Dev Community if you have serious technical hints, questions, ...
-            </Fragment>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://discord.gg/stellardev" target="_blank" rel="noopener noreferrer">Join Stellar Dev Discord</a> &mdash; to reach me and the Stellar Dev Community if you have serious technical hints, questions, ...</li>
-            </ul>
-          </AccordionItem>
-
-          <AccordionItem id="EnGithub" title="GitHub" borderColor="#42a5f5" teaserMode="contact">
-            <Fragment slot="teaser">
-              <a href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">The repo' of this webpage</a>
-            </Fragment>
-            <p class="mb-2"><a class="link-dark" href="https://github.com/ifinta/zsozso-webpage" target="_blank" rel="noopener noreferrer">The repo' of this webpage</a></p>
-            <p class="mb-2 text-[0.875em]">All PWA apps below are currently under active testing (using local/test networks where noted). Be patient, please.</p>
-            <ul class="mb-0">
-              <li><a class="link-dark" href="https://ifinta.github.io/admin/" target="_blank" rel="noopener noreferrer">admin</a> &mdash; Admin &amp; offline log sync PWA (in testing) <span class="badge badge-info-dark">primary focus</span></li>
-              <li><a class="link-dark" href="https://ifinta.github.io/gun-connect/" target="_blank" rel="noopener noreferrer">gun-connect</a> &mdash; Decentralized GunDB peer &amp; graph PWA (in testing) <span class="badge badge-info-dark">primary focus</span> (<a class="link-dark" href="https://github.com/ifinta/gun-connect" target="_blank" rel="noopener noreferrer">repo</a>)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/proof-of-zsozso/" target="_blank" rel="noopener noreferrer">proof-of-zsozso</a> &mdash; Stellar/Soroban time-locked ZSOZSO vault PWA (in testing) <span class="badge badge-info-dark">primary focus</span></li>
-              <li><a class="link-dark" href="https://ifinta.github.io/git-connect/" target="_blank" rel="noopener noreferrer">git-connect</a> &mdash; Repository sync &amp; Git helper PWA (in testing)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/merlin/" target="_blank" rel="noopener noreferrer">merlin</a> &mdash; Ecosystem operations &amp; diagnostics PWA (in testing)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/cyf/" target="_blank" rel="noopener noreferrer">cyf</a> &mdash; Cyberforint (CYF) mint/burn PWA (in testing)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/mlm/" target="_blank" rel="noopener noreferrer">mlm</a> &mdash; Multi-level networking (Iceberg Protocol) PWA (in testing)</li>
-              <li><a class="link-dark" href="https://ifinta.github.io/sPWA/" target="_blank" rel="noopener noreferrer">sPWA</a> &mdash; Minimal offline-first PWA template (in testing)</li>
-            </ul>
-          </AccordionItem>
-
-          <AccordionItem id="EnAbout" title="About us" borderColor="#2196f3" teaserMode="contact">
-            <Fragment slot="teaser">
-              The content of our official <a href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a>
-            </Fragment>
-            <ul class="mb-0">
-              <li>The content of our official <a class="link-dark" href="https://zsozso.info/.well-known/stellar.toml" target="_blank" rel="noopener noreferrer">stellar.toml</a></li>
-              <li><a class="link-dark" href="https://ifinta.github.io/profil" target="_blank" rel="noopener noreferrer">About me</a> This is my CV, profil</li>
-            </ul>
-          </AccordionItem>
-        </Accordion>
-      </>
-    )
-  }
+    <AccordionItem id="About" title={c.about.title} borderColor="#2196f3" teaserMode="contact">
+      <Fragment slot="teaser">
+        {c.about.tomlBefore}<a href={CONTACT_URLS.stellarToml} target="_blank" rel="noopener noreferrer">stellar.toml</a>{c.about.tomlAfter}
+      </Fragment>
+      <ul class="mb-0">
+        <li>{c.about.tomlBefore}<a class="link-dark" href={CONTACT_URLS.stellarToml} target="_blank" rel="noopener noreferrer">stellar.toml</a>{c.about.tomlAfter}</li>
+        <li><a class="link-dark" href={CONTACT_URLS.profile} target="_blank" rel="noopener noreferrer">{c.about.aboutMeLink}</a>{c.about.aboutMeAfter}</li>
+      </ul>
+    </AccordionItem>
+  </Accordion>
 </BaseLayout>

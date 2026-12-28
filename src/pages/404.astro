@@ -1,9 +1,129 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  LOCALES,
+  NAV_LABELS_BY_LOCALE,
+  NAV_SLUGS,
+  UI_STRINGS_BY_LOCALE,
+  getLocalePath,
+  type Locale,
+} from '../i18n/routes';
+
+const NOT_FOUND_BY_LOCALE: Record<
+  Locale,
+  { heading: string; message: string; backLink: string; homeHref: string }
+> = {
+  en: {
+    heading: 'Page Not Found',
+    message: 'Sorry, but the page you were trying to view does not exist.',
+    backLink: 'Return to Zsozso →',
+    homeHref: '/',
+  },
+  hu: {
+    heading: 'Az oldal nem található',
+    message: 'Sajnáljuk, de a megtekinteni kívánt oldal nem létezik.',
+    backLink: 'Vissza a Zsozso főoldalra →',
+    homeHref: '/hu/',
+  },
+  de: {
+    heading: 'Seite nicht gefunden',
+    message: 'Entschuldigung, aber die Seite, die Sie aufrufen wollten, existiert nicht.',
+    backLink: 'Zurück zu Zsozso →',
+    homeHref: '/de/',
+  },
+  es: {
+    heading: 'Página no encontrada',
+    message: 'Lo sentimos, pero la página que intentabas ver no existe.',
+    backLink: 'Volver a Zsozso →',
+    homeHref: '/es/',
+  },
+  fr: {
+    heading: 'Page introuvable',
+    message: 'Désolé, mais la page que vous essayez de consulter n’existe pas.',
+    backLink: 'Retour à Zsozso →',
+    homeHref: '/fr/',
+  },
+};
+
+const clientNavData = Object.fromEntries(
+  LOCALES.map((loc) => [
+    loc,
+    {
+      page: NOT_FOUND_BY_LOCALE[loc],
+      ui: UI_STRINGS_BY_LOCALE[loc],
+      links: NAV_SLUGS.map(({ key, slug }) => ({
+        key,
+        label: NAV_LABELS_BY_LOCALE[loc][key],
+        href: getLocalePath(loc, slug),
+      })),
+    },
+  ])
+);
 ---
 
 <BaseLayout title="Page Not Found">
-  <h3>Page Not Found</h3>
-  <p>Sorry, but the page you were trying to view does not exist.</p>
-  <p><a href="/">Return to Zsozso &rarr;</a></p>
+  <h3 id="not-found-heading">{NOT_FOUND_BY_LOCALE.en.heading}</h3>
+  <p id="not-found-message">{NOT_FOUND_BY_LOCALE.en.message}</p>
+  <p>
+    <a id="not-found-back" href={NOT_FOUND_BY_LOCALE.en.homeHref}>{NOT_FOUND_BY_LOCALE.en.backLink}</a>
+  </p>
+
+  <script is:inline define:vars={{ clientNavData }}>
+    function localize404() {
+      const heading = document.getElementById('not-found-heading');
+      const message = document.getElementById('not-found-message');
+      const back = document.getElementById('not-found-back');
+      if (!heading || !message || !back) return;
+
+      const firstSegment = window.location.pathname.replace(/^\/+/, '').split('/')[0];
+      const locale = Object.prototype.hasOwnProperty.call(clientNavData, firstSegment)
+        ? firstSegment
+        : 'en';
+      const data = clientNavData[locale];
+
+      document.documentElement.lang = locale;
+      document.title = data.page.heading;
+      heading.textContent = data.page.heading;
+      message.textContent = data.page.message;
+      back.textContent = data.page.backLink;
+      back.setAttribute('href', data.page.homeHref);
+
+      const nav = document.getElementById('site-navbar');
+      if (!nav) return;
+      nav.setAttribute('aria-label', data.ui.primaryNavAria);
+
+      const langGroup = nav.querySelector('[role="group"]');
+      if (langGroup) {
+        langGroup.setAttribute('aria-label', data.ui.langSwitcherAria);
+        langGroup.querySelectorAll('a[hreflang]').forEach((a) => {
+          const isCurrent = a.getAttribute('hreflang') === locale;
+          if (isCurrent) {
+            a.setAttribute('aria-current', 'true');
+            a.className = 'rounded-none bg-[#0d6efd] px-2 py-1 text-xs font-semibold tracking-wider text-white no-underline';
+          } else {
+            a.removeAttribute('aria-current');
+            a.className = 'rounded-none px-2 py-1 text-xs font-medium tracking-wider text-[#80d8ff] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none';
+          }
+        });
+      }
+
+      data.links.forEach((item) => {
+        const el = nav.querySelector('[data-nav-key="' + item.key + '"]');
+        if (el) {
+          el.textContent = item.label;
+          el.setAttribute('href', item.href);
+        }
+      });
+
+      const loginWrapper = nav.querySelector('[data-login-wrapper]');
+      const loginLabel = nav.querySelector('[data-login-label]');
+      const loginTooltip = document.getElementById('vault-login-tooltip');
+      if (loginWrapper) loginWrapper.setAttribute('title', data.ui.loginTooltip);
+      if (loginLabel) loginLabel.textContent = data.ui.loginLabel;
+      if (loginTooltip) loginTooltip.textContent = data.ui.loginTooltip;
+    }
+
+    localize404();
+    document.addEventListener('astro:page-load', localize404);
+  </script>
 </BaseLayout>

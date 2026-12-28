@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { OPENTASKS_CONTENT } from '../../i18n/content/opentasks';
 import { getLocalePath, type Locale } from '../../i18n/routes';
 
 interface Props {
@@ -7,12 +8,15 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const c = OPENTASKS_CONTENT[locale] ?? OPENTASKS_CONTENT.en;
 const contactHref = getLocalePath(locale, 'contact');
 ---
 
-<BaseLayout title="Zsozso-Open tasks" locale={locale}>
-  <h3>Open tasks:</h3>
-  <p>To test on the testnet the PWA App's we building... Please, check <a href={contactHref}>Contact</a> page. Some App's and sources are already visible for the public.</p>
-  <p>To start Stellar Network Mainnet servers in Hungary.</p>
-  <p>To start a new Stellar Testnetwork in Hungary - to support the GunDB community and to test this and other Stellar Network project.</p>
+<BaseLayout title={c.title} locale={locale}>
+  <h3>{c.heading}</h3>
+  <p>
+    {c.task1BeforeLink}<a href={contactHref}>{c.contactLinkText}</a>{c.task1AfterLink}
+  </p>
+  <p>{c.task2}</p>
+  <p>{c.task3}</p>
 </BaseLayout>
