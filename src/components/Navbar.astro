@@ -23,6 +23,7 @@ const ui = getUiStrings(locale);
 
 <nav
   id="site-navbar"
+  transition:name="site-navbar"
   transition:persist="site-navbar"
   transition:animate="none"
   aria-label={ui.primaryNavAria}
@@ -36,7 +37,7 @@ const ui = getUiStrings(locale);
           return (
             <span
               aria-current="page"
-              class="block cursor-default rounded-none bg-[#0d6efd] px-4 py-2 text-base leading-normal font-normal text-white select-none"
+              class="block cursor-default rounded-none bg-[#0d6efd] px-4 py-1 text-base leading-snug font-normal text-white select-none"
             >
               {item.label}
             </span>
@@ -46,7 +47,7 @@ const ui = getUiStrings(locale);
           <a
             href={getLocalePath(locale, item.slug)}
             data-nav-key={item.key}
-            class="block rounded-none px-4 py-2 text-base leading-normal font-normal text-[#0d6efd] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none"
+            class="block rounded-none px-4 py-1 text-base leading-snug font-normal text-[#0d6efd] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none"
           >
             {item.label}
           </a>
@@ -55,7 +56,7 @@ const ui = getUiStrings(locale);
     }
   </div>
 
-  <div class="flex items-center gap-3 px-3 py-1.5">
+  <div class="flex items-center gap-3 px-3 py-0.5">
     <div role="group" aria-label={ui.langSwitcherAria} class="flex items-center gap-1">
       {
         LOCALES.map((loc) => {
@@ -68,8 +69,8 @@ const ui = getUiStrings(locale);
               aria-current={isCurrent ? 'true' : undefined}
               class={
                 isCurrent
-                  ? 'rounded-none bg-[#0d6efd] px-2 py-1 text-xs font-semibold tracking-wider text-white no-underline'
-                  : 'rounded-none px-2 py-1 text-xs font-medium tracking-wider text-[#80d8ff] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none'
+                  ? 'rounded-none bg-[#0d6efd] px-2 py-0.5 text-xs font-semibold tracking-wider text-white no-underline'
+                  : 'rounded-none px-2 py-0.5 text-xs font-medium tracking-wider text-[#80d8ff] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none'
               }
             >
               {loc.toUpperCase()}
@@ -91,7 +92,7 @@ const ui = getUiStrings(locale);
         disabled
         aria-disabled="true"
         tabindex="-1"
-        class="pointer-events-none inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/40 opacity-60 select-none"
+        class="pointer-events-none inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-white/5 px-3 py-0.5 text-xs font-medium text-white/40 opacity-60 select-none"
       >
         <span aria-hidden="true">🔒</span>
         <span data-login-label>{ui.loginLabel}</span>

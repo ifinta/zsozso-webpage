@@ -89,6 +89,7 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
   <body>
     <div
       id="antarctica-bg"
+      transition:name="antarctica-bg"
       transition:persist="antarctica-bg"
       transition:animate="none"
       aria-hidden="true"
@@ -106,7 +107,11 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
 
     <Navbar currentLocale={resolvedLocale} currentSlug={slug} />
 
-    <main class="px-[30px] pb-[30px]">
+    <main
+      transition:name="main-content"
+      transition:animate="fade"
+      class="px-[30px] pb-[30px]"
+    >
       <slot />
     </main>
 

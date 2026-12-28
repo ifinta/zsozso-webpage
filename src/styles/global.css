@@ -382,3 +382,42 @@ a.link-dark:focus {
 .accordion-item.disabled > .accordion-header > .accordion-button.collapsed {
   padding-bottom: 1rem;
 }
+
+/* View Transitions: keep root (#000), Antarctica background, and sticky navbar completely static & opaque; fade only main-content */
+#antarctica-bg {
+  view-transition-name: antarctica-bg;
+}
+
+#site-navbar {
+  view-transition-name: site-navbar;
+}
+
+main {
+  view-transition-name: main-content;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(antarctica-bg),
+::view-transition-old(antarctica-bg),
+::view-transition-new(antarctica-bg),
+::view-transition-group(site-navbar),
+::view-transition-old(site-navbar),
+::view-transition-new(site-navbar) {
+  animation: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+::view-transition-group(antarctica-bg) {
+  z-index: 1;
+}
+
+::view-transition-group(main-content) {
+  z-index: 10;
+}
+
+::view-transition-group(site-navbar) {
+  z-index: 50;
+}

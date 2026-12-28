@@ -99,10 +99,10 @@ const clientNavData = Object.fromEntries(
           const isCurrent = a.getAttribute('hreflang') === locale;
           if (isCurrent) {
             a.setAttribute('aria-current', 'true');
-            a.className = 'rounded-none bg-[#0d6efd] px-2 py-1 text-xs font-semibold tracking-wider text-white no-underline';
+            a.className = 'rounded-none bg-[#0d6efd] px-2 py-0.5 text-xs font-semibold tracking-wider text-white no-underline';
           } else {
             a.removeAttribute('aria-current');
-            a.className = 'rounded-none px-2 py-1 text-xs font-medium tracking-wider text-[#80d8ff] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none';
+            a.className = 'rounded-none px-2 py-0.5 text-xs font-medium tracking-wider text-[#80d8ff] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none';
           }
         });
       }
