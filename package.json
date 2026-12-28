@@ -1,22 +1,18 @@
 {
   "name": "zsozso-webpage",
+  "type": "module",
   "version": "0.1.0",
   "description": "The Iceberg Protocol website",
-  "keywords": "",
-  "license": "",
-  "author": "",
   "scripts": {
-    "build": "parcel build index.html 404.html allocation.html contact.html faq.html opentasks.html pre-history.html timeline.html whitepaper.html --public-url ./",
-    "dev": "parcel index.html --open",
-    "start": "npm run build && npm run dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "devDependencies": {
-    "parcel-bundler": "^1.12.4",
-    "sass": "^1.66.1"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.8",
-    "bootstrap": "^5.3.1"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   }
 }

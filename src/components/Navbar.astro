@@ -1,0 +1,103 @@
+---
+import {
+  LOCALES,
+  NAV_ITEMS,
+  getLocalePath,
+  parseRoute,
+  type Locale,
+} from '../i18n/routes';
+
+interface Props {
+  currentLocale?: Locale;
+  currentSlug?: string;
+}
+
+const parsed = parseRoute(Astro.url.pathname);
+const locale: Locale = Astro.props.currentLocale ?? parsed.locale;
+const slug: string = Astro.props.currentSlug ?? parsed.slug;
+const switchSlug = slug === '404' ? '' : slug;
+---
+
+<nav
+  id="site-navbar"
+  transition:persist="site-navbar"
+  transition:animate="none"
+  aria-label="Primary Navigation"
+  class="fixed top-0 right-0 left-0 z-50 flex flex-wrap items-center justify-between bg-[#000000] [text-shadow:none]"
+>
+  <div class="flex flex-wrap items-center">
+    {
+      NAV_ITEMS.map((item) => {
+        const isActive = item.slug === slug;
+        if (isActive) {
+          return (
+            <span
+              aria-current="page"
+              class="block cursor-default rounded-none bg-[#0d6efd] px-4 py-2 text-base leading-normal font-normal text-white select-none"
+            >
+              {item.label}
+            </span>
+          );
+        }
+        return (
+          <a
+            href={getLocalePath(locale, item.slug)}
+            class="block rounded-none px-4 py-2 text-base leading-normal font-normal text-[#0d6efd] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none"
+          >
+            {item.label}
+          </a>
+        );
+      })
+    }
+  </div>
+
+  <div class="flex items-center gap-3 px-3 py-1.5">
+    <div role="group" aria-label="Language switcher" class="flex items-center gap-1">
+      {
+        LOCALES.map((loc) => {
+          const isCurrent = loc === locale;
+          return (
+            <a
+              href={getLocalePath(loc, switchSlug)}
+              hreflang={loc}
+              lang={loc}
+              aria-current={isCurrent ? 'true' : undefined}
+              class={
+                isCurrent
+                  ? 'rounded-none bg-[#0d6efd] px-2 py-1 text-xs font-semibold tracking-wider text-white no-underline'
+                  : 'rounded-none px-2 py-1 text-xs font-medium tracking-wider text-[#80d8ff] no-underline transition-colors duration-150 hover:bg-[#c3e2ed] hover:text-[#ff2222] focus-visible:bg-[#c3e2ed] focus-visible:text-[#ff2222] focus-visible:outline-none'
+              }
+            >
+              {loc.toUpperCase()}
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <span
+      class="group relative inline-flex cursor-not-allowed"
+      tabindex="0"
+      title="Coming soon: Stellar proof-of-zsozso vault login"
+      aria-describedby="vault-login-tooltip"
+    >
+      <button
+        type="button"
+        disabled
+        aria-disabled="true"
+        tabindex="-1"
+        class="pointer-events-none inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/40 opacity-60 select-none"
+      >
+        <span aria-hidden="true">&#128274;</span>
+        <span>Login</span>
+      </button>
+      <span
+        id="vault-login-tooltip"
+        role="tooltip"
+        class="pointer-events-none invisible absolute top-full right-0 z-50 mt-1.5 w-max max-w-xs border border-[#80deea]/40 bg-[#001a16] px-2.5 py-1.5 text-xs font-normal text-[#e0f7fa] opacity-0 shadow-lg transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100"
+      >
+        Coming soon: Stellar proof-of-zsozso vault login
+      </span>
+    </span>
+  </div>
+</nav>

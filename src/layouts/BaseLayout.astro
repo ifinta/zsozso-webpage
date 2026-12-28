@@ -1,0 +1,113 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Navbar from '../components/Navbar.astro';
+import {
+  LOCALES,
+  getLocalePath,
+  parseRoute,
+  type Locale,
+} from '../i18n/routes';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+  ogImage?: string;
+  ogType?: string;
+}
+
+const {
+  title = 'Zsozso',
+  description = 'The Iceberg Protocol and ZSOZSO utility token — decentralized hierarchical infrastructure on the Stellar blockchain.',
+  locale,
+  ogImage = '/img/antarctica-bg.png',
+  ogType = 'website',
+} = Astro.props;
+
+const parsed = parseRoute(Astro.url.pathname);
+const resolvedLocale: Locale = locale ?? parsed.locale;
+const slug = parsed.slug;
+const alternateSlug = slug === '404' ? '' : slug;
+
+const siteBase = Astro.site ?? new URL('https://zsozso.info');
+const canonicalUrl = new URL(getLocalePath(resolvedLocale, slug), siteBase).toString();
+const ogImageUrl = new URL(ogImage, siteBase).toString();
+---
+
+<!doctype html>
+<html lang={resolvedLocale} class="bg-[#000000]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      html {
+        background-color: #000000;
+        color: #b2dfdb;
+      }
+      body {
+        background-color: transparent;
+        color: #b2dfdb;
+      }
+    </style>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/img/antarctica-bg.png" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      LOCALES.map((loc) => (
+        <link
+          rel="alternate"
+          hreflang={loc}
+          href={new URL(getLocalePath(loc, alternateSlug), siteBase).toString()}
+        />
+      ))
+    }
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={resolvedLocale} />
+    <meta property="og:site_name" content="Zsozso — The Iceberg Protocol" />
+
+    <ClientRouter />
+  </head>
+
+  <body>
+    <div
+      id="antarctica-bg"
+      transition:persist="antarctica-bg"
+      transition:animate="none"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 -z-10 h-screen w-screen bg-contain bg-center bg-no-repeat"
+      style="background-image: url('/img/antarctica-bg.png');"
+    ></div>
+
+    <Navbar currentLocale={resolvedLocale} currentSlug={slug} />
+
+    <main class="px-[30px] pt-[140px] pb-[30px]">
+      <slot />
+    </main>
+
+    <script>
+      document.addEventListener('astro:before-swap', (event) => {
+        const currentNav = document.getElementById('site-navbar');
+        const incomingNav = event.newDocument.getElementById('site-navbar');
+        if (currentNav && incomingNav) {
+          currentNav.innerHTML = incomingNav.innerHTML;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,67 +1,87 @@
-html {
-  background-color: #000;
-  --bs-body-bg: transparent;
+@import "tailwindcss";
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #b2dfdb;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: transparent;
+    color: #b2dfdb;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  }
+
+  ::selection {
+    background: #b3d4fc;
+    text-shadow: none;
+  }
+
+  h3 {
+    color: #4dd0e1;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  h4 {
+    color: #80cbc4;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  main a {
+    color: #80d8ff;
+    text-decoration: underline;
+  }
+
+  main a:hover {
+    color: #b3e5fc;
+  }
+
+  a.link-dark {
+    color: #0c463c;
+    text-decoration: underline;
+  }
+
+  a.link-dark:hover {
+    color: #d50000;
+    text-decoration: underline;
+  }
+
+  a.link-dark:focus {
+    color: #27a522;
+    text-decoration: underline;
+  }
 }
 
-body {
-  margin: 30px;
-  padding-top: 110px;
-  min-height: 100vh;
-  position: relative;
-  background-color: transparent;
-  color: #b2dfdb;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+/* Preserved callout rule from legacy pages */
+.regulatory-disclosure {
+  padding: 15px;
+  border-left: 5px solid #007bff;
+  margin: 20px 0;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: url('../img/antarctica-bg.png') center/contain no-repeat;
-  opacity: 1;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Section headings */
-h3 { color: #4dd0e1; }
-h4 { color: #80cbc4; }
-
-a { color: #80d8ff; }
-a:hover { color: #b3e5fc; }
-
-/* Top navbar (solid black idle; preserves hover & active pill styling) */
-.nav.fixed-top {
-  background-color: #000;
-  text-shadow: none;
-}
-
-.nav-link:hover {
-  color: #f22;
-  background-color: #c3e2ed;
-}
-
-.badge {
-  text-shadow: none;
-}
-
-/* Unified transparent-idle accordion styles */
+/* Preserved unified transparent-idle accordion & teaser theme from legacy css/my.css */
 .accordion {
-  --bs-accordion-bg: transparent;
-  --bs-accordion-btn-bg: transparent;
-  --bs-accordion-active-bg: #80deea;
-  --bs-accordion-active-color: #004d40;
-  --bs-accordion-color: #b2dfdb;
-  --bs-accordion-btn-color: #e0f7fa;
-  --bs-accordion-border-color: rgba(178, 235, 242, 0.35);
+  --accordion-bg: transparent;
+  --accordion-btn-bg: transparent;
+  --accordion-active-bg: #80deea;
+  --accordion-active-color: #004d40;
+  --accordion-color: #b2dfdb;
+  --accordion-btn-color: #e0f7fa;
+  --accordion-border-color: rgba(178, 235, 242, 0.35);
+  --accordion-inner-border-radius: 0.375rem;
 }
 
 .accordion-item {
   background-color: transparent !important;
-  border-color: rgba(178, 235, 242, 0.35);
+  border: 1px solid rgba(178, 235, 242, 0.35);
   transition: none;
 }
 
@@ -105,8 +125,8 @@ a:hover { color: #b3e5fc; }
 
 .accordion-item:last-of-type > .accordion-header > .contact-teaser,
 .accordion-item:last-of-type > .accordion-header > .timeline-teaser {
-  border-bottom-right-radius: var(--bs-accordion-inner-border-radius);
-  border-bottom-left-radius: var(--bs-accordion-inner-border-radius);
+  border-bottom-right-radius: var(--accordion-inner-border-radius);
+  border-bottom-left-radius: var(--accordion-inner-border-radius);
 }
 
 .accordion-header:has(> .accordion-button.collapsed) > .contact-teaser a,
@@ -207,15 +227,23 @@ a:hover { color: #b3e5fc; }
 }
 
 /* Focus hygiene (no sticky focus shadow on collapse, keep keyboard focus-visible) */
-.accordion-button:focus { box-shadow: none; }
-.accordion-button:focus-visible { box-shadow: 0 0 0 0.2rem rgba(0, 77, 64, 0.25); }
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+.accordion-button:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(0, 77, 64, 0.25);
+}
 
 /* Disabled accordion items (pre-history, timeline) */
-.accordion-item.disabled { pointer-events: none; }
-.accordion-item.disabled > * { opacity: 0.5; }
-.accordion-item.disabled > .accordion-header > .accordion-button.collapsed { padding-bottom: 1rem; }
+.accordion-item.disabled {
+  pointer-events: none;
+}
 
-/* Dark links for use over light backgrounds (e.g. Antarctica image) */
-a.link-dark { color: #0c463c; text-decoration: underline; }
-a.link-dark:hover { color: #d50000; text-decoration: underline; }
-a.link-dark:focus { color: #27a522; text-decoration: underline; }
+.accordion-item.disabled > * {
+  opacity: 0.5;
+}
+
+.accordion-item.disabled > .accordion-header > .accordion-button.collapsed {
+  padding-bottom: 1rem;
+}
