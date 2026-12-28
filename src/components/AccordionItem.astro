@@ -1,0 +1,94 @@
+---
+interface BadgeConfig {
+  text: string;
+  variant: 'info' | 'info-dark' | 'success';
+  position?: 'before' | 'after';
+}
+
+interface Props {
+  id?: string;
+  title: string;
+  borderColor: string;
+  borderWidth?: '5px' | '4px';
+  spacing?: 'mb-3' | 'mb-2';
+  badge?: BadgeConfig;
+  teaserMode?: 'contact' | 'timeline';
+  disabled?: boolean;
+}
+
+const {
+  id,
+  title,
+  borderColor,
+  borderWidth = '5px',
+  spacing = 'mb-3',
+  badge,
+  teaserMode,
+  disabled = false,
+} = Astro.props;
+
+const headingId = id ? `heading-${id}` : undefined;
+const collapseId = id ? `collapse-${id}` : undefined;
+const hasTeaser = Boolean(teaserMode) && Astro.slots.has('teaser');
+const badgeClass =
+  badge?.variant === 'success'
+    ? 'badge badge-success'
+    : badge?.variant === 'info-dark'
+      ? 'badge badge-info-dark'
+      : 'badge badge-info';
+const badgePos = badge?.position ?? 'before';
+---
+
+<div
+  class:list={['accordion-item', spacing, disabled && 'disabled']}
+  style={`border-left: ${borderWidth} solid ${borderColor};`}
+>
+  <h2 class="accordion-header" id={headingId}>
+    {
+      disabled ? (
+        <button class="accordion-button collapsed" type="button" disabled>
+          <strong>{title}</strong>
+        </button>
+      ) : (
+        <button
+          class="accordion-button collapsed"
+          type="button"
+          data-accordion-toggle
+          aria-expanded="false"
+          aria-controls={collapseId}
+        >
+          <span class="flex flex-wrap items-center gap-2 pr-3">
+            {badge && badgePos === 'before' && <span class={badgeClass}>{badge.text}</span>}
+            <strong>{title}</strong>
+            {badge && badgePos === 'after' && <span class={badgeClass}>{badge.text}</span>}
+          </span>
+        </button>
+      )
+    }
+    {
+      hasTeaser && (
+        <span class={teaserMode === 'contact' ? 'contact-teaser' : 'timeline-teaser'}>
+          <slot name="teaser" />
+        </span>
+      )
+    }
+  </h2>
+
+  {
+    !disabled && (
+      <div
+        id={collapseId}
+        class="accordion-collapse"
+        role="region"
+        aria-labelledby={headingId}
+        inert
+      >
+        <div class="accordion-collapse-inner">
+          <div class="accordion-body">
+            <slot />
+          </div>
+        </div>
+      </div>
+    )
+  }
+</div>

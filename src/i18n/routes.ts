@@ -10,16 +10,61 @@ export interface NavItem {
   label: string;
 }
 
-export const NAV_ITEMS: readonly NavItem[] = [
-  { key: 'home', slug: '', label: 'Zsozso' },
-  { key: 'timeline', slug: 'timeline', label: 'Timeline' },
-  { key: 'allocation', slug: 'allocation', label: 'Allocation' },
-  { key: 'whitepaper', slug: 'whitepaper', label: 'Whitepaper' },
-  { key: 'pre-history', slug: 'pre-history', label: 'Pre-History' },
-  { key: 'opentasks', slug: 'opentasks', label: 'Open tasks' },
-  { key: 'faq', slug: 'faq', label: 'FAQ' },
-  { key: 'contact', slug: 'contact', label: 'Contact' },
-];
+const NAV_SLUGS = [
+  { key: 'home', slug: '' },
+  { key: 'timeline', slug: 'timeline' },
+  { key: 'allocation', slug: 'allocation' },
+  { key: 'whitepaper', slug: 'whitepaper' },
+  { key: 'pre-history', slug: 'pre-history' },
+  { key: 'opentasks', slug: 'opentasks' },
+  { key: 'faq', slug: 'faq' },
+  { key: 'contact', slug: 'contact' },
+] as const;
+
+const EN_LABELS: Record<string, string> = {
+  home: 'Zsozso',
+  timeline: 'Timeline',
+  allocation: 'Allocation',
+  whitepaper: 'Whitepaper',
+  'pre-history': 'Pre-History',
+  opentasks: 'Open tasks',
+  faq: 'FAQ',
+  contact: 'Contact',
+};
+
+const HU_LABELS: Record<string, string> = {
+  home: 'Zsozso',
+  timeline: 'Idővonal',
+  allocation: 'Allokáció',
+  whitepaper: 'Whitepaper',
+  'pre-history': 'Előtörténet',
+  opentasks: 'Nyitott feladatok',
+  faq: 'GYIK',
+  contact: 'Kapcsolat',
+};
+
+const NAV_LABELS_BY_LOCALE: Record<Locale, Record<string, string>> = {
+  en: EN_LABELS,
+  hu: HU_LABELS,
+  de: EN_LABELS,
+  es: EN_LABELS,
+  fr: EN_LABELS,
+};
+
+export const NAV_ITEMS: readonly NavItem[] = NAV_SLUGS.map(({ key, slug }) => ({
+  key,
+  slug,
+  label: EN_LABELS[key],
+}));
+
+export function getNavItems(locale: Locale): readonly NavItem[] {
+  const labels = NAV_LABELS_BY_LOCALE[locale] ?? EN_LABELS;
+  return NAV_SLUGS.map(({ key, slug }) => ({
+    key,
+    slug,
+    label: labels[key],
+  }));
+}
 
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);

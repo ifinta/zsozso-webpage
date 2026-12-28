@@ -35,6 +35,33 @@
     margin-bottom: 0.5rem;
   }
 
+  p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    list-style-type: disc;
+    padding-left: 2rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  ol {
+    list-style-type: decimal;
+    padding-left: 2rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  hr {
+    margin: 1rem 0;
+    color: inherit;
+    border: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.25;
+  }
+
   main a {
     color: #80d8ff;
     text-decoration: underline;
@@ -43,21 +70,22 @@
   main a:hover {
     color: #b3e5fc;
   }
+}
 
-  a.link-dark {
-    color: #0c463c;
-    text-decoration: underline;
-  }
+/* Dark links for use over light backgrounds (unlayered so it overrides main a) */
+a.link-dark {
+  color: #0c463c;
+  text-decoration: underline;
+}
 
-  a.link-dark:hover {
-    color: #d50000;
-    text-decoration: underline;
-  }
+a.link-dark:hover {
+  color: #d50000;
+  text-decoration: underline;
+}
 
-  a.link-dark:focus {
-    color: #27a522;
-    text-decoration: underline;
-  }
+a.link-dark:focus {
+  color: #27a522;
+  text-decoration: underline;
 }
 
 /* Preserved callout rule from legacy pages */
@@ -65,6 +93,47 @@
   padding: 15px;
   border-left: 5px solid #007bff;
   margin: 20px 0;
+}
+
+/* Badges (Bootstrap-equivalent without Bootstrap) */
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.375rem;
+  text-shadow: none;
+}
+
+.badge-info {
+  background-color: #0dcaf0;
+  color: #ffffff;
+}
+
+.badge-info-dark {
+  background-color: #0dcaf0;
+  color: #000000;
+}
+
+.badge-success {
+  background-color: #198754;
+  color: #ffffff;
+}
+
+/* Dark alert box (used in Pre-History Present section) */
+.alert-dark-box {
+  padding: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  color: #141619;
+  background-color: #d3d3d4;
+  border: 1px solid #bcbebf;
+  border-radius: 0.375rem;
+  text-shadow: none;
 }
 
 /* Preserved unified transparent-idle accordion & teaser theme from legacy css/my.css */
@@ -82,11 +151,49 @@
 .accordion-item {
   background-color: transparent !important;
   border: 1px solid rgba(178, 235, 242, 0.35);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
   transition: none;
 }
 
+.accordion-header {
+  margin: 0;
+}
+
 .accordion-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #e0f7fa;
+  text-align: left;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow-anchor: none;
+  cursor: pointer;
   transition: none;
+}
+
+.accordion-button::after {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: auto;
+  content: "";
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23004d40'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: none;
+  transform: rotate(-180deg);
 }
 
 .accordion-button.collapsed {
@@ -98,6 +205,24 @@
 .accordion-button.collapsed::after {
   filter: invert(88%) sepia(14%) saturate(420%) hue-rotate(130deg) brightness(102%);
   transition: transform 0.2s ease;
+}
+
+/* Collapse animation via CSS Grid (works cleanly for nested sub-accordions) */
+.accordion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.22s ease, visibility 0s linear 0.22s;
+}
+
+.accordion-collapse.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.22s ease, visibility 0s linear 0s;
+}
+
+.accordion-collapse-inner {
+  overflow: hidden;
 }
 
 /* Teaser-specific layout (only headers containing .contact-teaser or .timeline-teaser) */
@@ -171,7 +296,7 @@
   color: #d50000;
 }
 
-/* Expanded / default-open (show): lock solid colors regardless of hover/mouseout */
+/* Expanded / default-open: lock solid colors regardless of hover/mouseout */
 .accordion-item:has(> .accordion-header > .accordion-button:not(.collapsed)) {
   background-color: #a8d8ea !important;
   border-color: #80deea;
@@ -212,6 +337,7 @@
 }
 
 .accordion-body {
+  padding: 1rem 1.25rem;
   background-color: #a8d8ea !important;
   color: #004d40;
   text-shadow: none;
@@ -242,6 +368,10 @@
 
 .accordion-item.disabled > * {
   opacity: 0.5;
+}
+
+.accordion-item.disabled > .accordion-header > .accordion-button {
+  cursor: default;
 }
 
 .accordion-item.disabled > .accordion-header > .accordion-button.collapsed {

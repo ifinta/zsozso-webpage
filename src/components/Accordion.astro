@@ -1,0 +1,75 @@
+---
+interface Props {
+  id: string;
+  variant?: 'default' | 'contact' | 'timeline';
+  class?: string;
+}
+
+const { id, variant = 'default', class: className } = Astro.props;
+---
+
+<div
+  id={id}
+  class:list={[
+    'accordion',
+    variant === 'contact' && 'contact-accordion',
+    variant === 'timeline' && 'timeline-accordion',
+    className,
+  ]}
+>
+  <slot />
+</div>
+
+<script>
+  function initAccordions() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-accordion-toggle]');
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.accordionBound === 'true') return;
+      btn.dataset.accordionBound = 'true';
+
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const item = btn.closest<HTMLElement>('.accordion-item');
+        if (!item || item.classList.contains('disabled')) return;
+
+        const accordion = item.parentElement?.closest<HTMLElement>('.accordion');
+        const panel = item.querySelector<HTMLElement>(':scope > .accordion-collapse');
+        if (!panel) return;
+
+        const isOpening = btn.classList.contains('collapsed');
+
+        if (isOpening && accordion) {
+          const siblings = accordion.querySelectorAll<HTMLElement>(':scope > .accordion-item');
+          siblings.forEach((sibling) => {
+            if (sibling === item) return;
+            const siblingBtn = sibling.querySelector<HTMLButtonElement>(
+              ':scope > .accordion-header > [data-accordion-toggle]'
+            );
+            const siblingPanel = sibling.querySelector<HTMLElement>(':scope > .accordion-collapse');
+            if (siblingBtn && !siblingBtn.classList.contains('collapsed')) {
+              siblingBtn.classList.add('collapsed');
+              siblingBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (siblingPanel && siblingPanel.classList.contains('is-open')) {
+              siblingPanel.classList.remove('is-open');
+              siblingPanel.setAttribute('inert', '');
+            }
+          });
+        }
+
+        btn.classList.toggle('collapsed', !isOpening);
+        btn.setAttribute('aria-expanded', String(isOpening));
+        panel.classList.toggle('is-open', isOpening);
+        if (isOpening) {
+          panel.removeAttribute('inert');
+        } else {
+          panel.setAttribute('inert', '');
+        }
+      });
+    });
+  }
+
+  initAccordions();
+  document.addEventListener('astro:page-load', initAccordions);
+</script>

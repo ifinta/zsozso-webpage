@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../Accordion.astro';
+import AccordionItem from '../AccordionItem.astro';
+import RegulatoryDisclosure from '../RegulatoryDisclosure.astro';
+import { getLocalePath, type Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isHu = locale === 'hu';
+const whitepaperHref = getLocalePath(locale, 'whitepaper');
+---
+
+<BaseLayout title="Zsozso" locale={locale}>
+  <RegulatoryDisclosure />
+
+  {
+    isHu ? (
+      <>
+        <h3>A Jéghegy Protokol</h3>
+        <Accordion id="mainAccordion">
+          <AccordionItem id="HuIntro" title="A Jéghegy Protokol — Áttekintés" borderColor="#b3e5fc">
+            <p>Ne csak a felszínt lásd. Építs stabil jövőt a Stellar blokklánc mély és biztonságos MLM infrastruktúráján.</p>
+            <p class="mb-0"><a href={whitepaperHref}>Az un. whitepaper</a></p>
+          </AccordionItem>
+
+          <AccordionItem id="HuPingvins" title="🐧 Pingvineknek (befektetők, kereskedők)" borderColor="#90caf9">
+            <p class="mb-0">Válassz egy kedvednek való jéghegyet, és verj/égess <strong>CYBERFORINT-ot (CYF)</strong>. Saját árfolyammozgás, algoritmus által védett érték, zéró központi manipuláció.</p>
+          </AccordionItem>
+
+          <AccordionItem id="HuDevs" title="🏗️ Fejlesztőknek" borderColor="#64b5f6">
+            <p class="mb-0">Használd a framework-ünket saját MLM projektjeidhez. Biztonságos üzenetküldés, tetszőleges szintű mélység és automatizált hálózatkezelés &ndash; <strong>ZSOZSO</strong> alapon.</p>
+          </AccordionItem>
+
+          <AccordionItem id="HuRoots" title="⚙️ Jéghegy csúcsoknak ('Központi' bank szerep)" borderColor="#42a5f5">
+            <p class="mb-0">Ha függetlenedtél: alakíts ki saját szabályaidat, bocsájtass ki és vonj vissza CYF-et, állítsd be a PID szabályozókat, és vezesd a saját pénzügyi ökoszisztémádat.</p>
+          </AccordionItem>
+
+          <AccordionItem id="HuFoundation" title="Minden egy stabil alappal kezdődik" borderColor="#2196f3">
+            <p>A hálózat üzemanyaga a <strong>ZSOZSO</strong>. Szerezd be most, és légy része a Stellar legmodernebb MLM keretrendszerének.</p>
+            <p class="mb-0"><a href="https://stellar.expert/explorer/public/asset/ZSOZSO-GDZKLEYJ54QUIEYE4DUUOCIJDUS7R5MDW5MCAB3XTUGPJ3C7SSZJRQUC" target="_blank">ZSOZSO asset megtekintése &rarr;</a></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="HuMNB"
+            title="❄️ MNB4MNB: Technikai Kivonat (Executive Summary)"
+            borderColor="#1e88e5"
+            badge={{ text: 'Új', variant: 'info', position: 'before' }}
+          >
+            <p>
+              <strong>Projekt kódneve:</strong> Merlin Neogén Backbone 4 Minden Nemzeti Banknak (mindnek, amely népnek nincs szüksége nukleáris fegyverekre életéhez!)<br />
+              <strong>Vezető fejlesztő (Root):</strong> István Finta<br />
+              <strong>Elsődleges eszköz:</strong> Cyberforint (CYF)<br />
+              <strong>Filozófiai alap:</strong> Szuverén, elosztott hálózati gerinc a nemzetközi kitettség csökkentésére.
+            </p>
+
+            <Accordion id="mnbSubAccordion">
+              <AccordionItem id="HuMNB1" title="1. Architektúra: A „Jéghegy” Modell" borderColor="#b3e5fc" borderWidth="4px" spacing="mb-2">
+                <p>A rendszer nem egy központi adatbázisra, hanem egy elosztott főkönyvi technológiára (DLT) épül, amelynek az Antarktisz (Iceberg Source) a szimbolikus és technikai origója.</p>
+                <ul class="mb-0">
+                  <li><strong>Backbone (Gerinc):</strong> Egy P2P hálózat, amely &bdquo;Zero Trust&rdquo; alapú. Minden résztvevő hitelesít, de senki sem birtokolja a teljes igazságot egyedül.</li>
+                  <li><strong>Neogén Layer:</strong> Az időtlen stabilitás rétege. Itt a tranzakciók megmásíthatatlanok, mint a jégbe fagyott kövületek.</li>
+                </ul>
+              </AccordionItem>
+
+              <AccordionItem id="HuMNB2" title="2. Stratégiai Előnyök a Jegybank számára" borderColor="#90caf9" borderWidth="4px" spacing="mb-2">
+                <ul class="mb-0">
+                  <li><strong>Geopolitikai Immunizáció:</strong> Mivel a hálózat az Antarktisz-perspektívából (South Polar Projection) szerveződik, technikai értelemben leválik a Kelet-Nyugat közötti SWIFT/politikai konfliktusokról.</li>
+                  <li><strong>Kvantum-rezisztens Alapok:</strong> A mérnöki precizitással tervezett kód jövőbiztos kriptográfiai algoritmusokra épít.</li>
+                  <li><strong>Likviditási Rugalmasság:</strong> A CYF nem helyettesíti a fizikai forintot, hanem egy &bdquo;digitális üzemanyagként&rdquo; funkcionál a Backbone gerinchálózaton.</li>
+                </ul>
+              </AccordionItem>
+
+              <AccordionItem id="HuMNB3" title="3. Implementációs Fázisok (Mérföldkövek)" borderColor="#64b5f6" borderWidth="4px" spacing="mb-2">
+                <ol class="mb-0">
+                  <li><strong>&ldquo;Ajánlat&rdquo; az MNB számára:</strong> A Magyar Nemzeti Bank az ajánlatunkat nem fogadta el... AZONBAN - ezután szabad a pálya, lépni, világszerte!</li>
+                  <li><strong>Phase &bdquo;Genesis&rdquo; (The Root):</strong> A Merlin-csomópont aktiválása az Iceberg Source-on. A hálózati konszenzus szabályainak lefektetése.</li>
+                  <li><strong>Phase &bdquo;Connectivity&rdquo;:</strong> Pénzügyi szereplők és jegybank(ok) meghívása Node-üzemeltetőként.</li>
+                  <li><strong>Phase &bdquo;Circulation&rdquo;:</strong> A Cyberforint (CYF) első generációs kibocsátása az elosztott ledgeren.</li>
+                </ol>
+              </AccordionItem>
+
+              <AccordionItem id="HuMNB4" title="4. Merlin Üzenete (A „Laza Központ”)" borderColor="#42a5f5" borderWidth="4px" spacing="mb-2">
+                <p class="mb-0"><em>&bdquo;A rendszer stabilitását nem a kényszer, hanem a kód matematikai integritása adja. Az MNB4MNB nem irányítani akarja a piacot, hanem biztosítani azt a gerincet, amelyen egy modern elosztott gazdaság a 21. században biztonsággal mozoghat.&rdquo;</em></p>
+              </AccordionItem>
+            </Accordion>
+          </AccordionItem>
+        </Accordion>
+      </>
+    ) : (
+      <>
+        <h3>The Iceberg Protocol</h3>
+        <Accordion id="mainAccordion">
+          <AccordionItem id="EnIntro" title="The Iceberg Protocol — Overview" borderColor="#b3e5fc">
+            <p>Look beyond the surface. Build a stable future on a deep and secure MLM infrastructure on the Stellar blockchain.</p>
+            <p class="mb-0"><a href={whitepaperHref}>The whitepaper</a></p>
+          </AccordionItem>
+
+          <AccordionItem id="EnPingvins" title="🐧 For Pingvins (Investors, traders)" borderColor="#90caf9">
+            <p class="mb-0">Choose an iceberg and mint/burn <strong>CYBERFORINT (CYF)</strong>. Independent price movement, algorithmically protected value, and zero central manipulation.</p>
+          </AccordionItem>
+
+          <AccordionItem id="EnDevs" title="🏗️ For Developers" borderColor="#64b5f6">
+            <p class="mb-0">Utilize our framework for your own MLM projects. Secure messaging, N-level depth, and automated network management&mdash;powered by <strong>ZSOZSO</strong>.</p>
+          </AccordionItem>
+
+          <AccordionItem id="EnRoots" title="⚙️ For Root Nodes ('Central' Banks)" borderColor="#42a5f5">
+            <p class="mb-0">If you got independence: establish your own rules, mint/burn CYF, fine-tune your PID controllers, and lead your own financial ecosystem.</p>
+          </AccordionItem>
+
+          <AccordionItem id="EnFoundation" title="Everything starts with a stable foundation" borderColor="#2196f3">
+            <p>The fuel of the network is <strong>ZSOZSO</strong>. Get it now and become part of an advanced MLM framework on Stellar.</p>
+            <p class="mb-0"><a href="https://stellar.expert/explorer/public/asset/ZSOZSO-GDZKLEYJ54QUIEYE4DUUOCIJDUS7R5MDW5MCAB3XTUGPJ3C7SSZJRQUC" target="_blank">View ZSOZSO on Explorer &rarr;</a></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="EnMNB"
+            title="❄️ MNB4MNB: Executive Summary"
+            borderColor="#1e88e5"
+            badge={{ text: 'New', variant: 'info', position: 'before' }}
+          >
+            <p>
+              <strong>Project Code Name:</strong> Merlin Neogene Backbone 4 Minden Nemzeti Banknak (a Hungarian sentence, means: "for all National Banks" - for Nations without nuclear weapons, of course)<br />
+              <strong>Lead Architect (Root):</strong> István Finta<br />
+              <strong>Primary Asset:</strong> Cyberforint (CYF)<br />
+              <strong>Core Philosophy:</strong> A sovereign, distributed network infrastructure designed to mitigate international dependency and systemic risk.
+            </p>
+
+            <Accordion id="mnbSubAccordion">
+              <AccordionItem id="EnMNB1" title="1. Architecture: The “Iceberg” Model" borderColor="#b3e5fc" borderWidth="4px" spacing="mb-2">
+                <p>The system is built upon Distributed Ledger Technology (DLT), using the Antarctic &ldquo;Iceberg Source&rdquo; as both a symbolic and technical origin.</p>
+                <ul class="mb-0">
+                  <li><strong>The Backbone:</strong> A P2P (Peer-to-Peer) network based on a &ldquo;Zero Trust&rdquo; architecture. Every participant validates transactions, but no single entity holds absolute control.</li>
+                  <li><strong>The Neogene Layer:</strong> The layer of timeless stability. Transactions are immutable&mdash;preserved like fossils within the ice&mdash;ensuring a permanent and unalterable record.</li>
+                </ul>
+              </AccordionItem>
+
+              <AccordionItem id="EnMNB2" title="2. Strategic Advantages for the Central Bank" borderColor="#90caf9" borderWidth="4px" spacing="mb-2">
+                <ul class="mb-0">
+                  <li><strong>Geopolitical Immunization:</strong> By organizing the network from a South Polar Perspective (Azimuthal Projection), the system technically decouples from East-West geopolitical conflicts and centralized payment rails (e.g., SWIFT).</li>
+                  <li><strong>Quantum-Resistant Foundations:</strong> Engineered with the precision of high-end industrial software, the codebase utilizes future-proof cryptographic algorithms.</li>
+                  <li><strong>Liquidity Flexibility:</strong> The CYF (Cyberforint) acts not as a replacement for the fiat Forint, but as a &ldquo;digital fuel&rdquo; for the sovereign Backbone infrastructure.</li>
+                </ul>
+              </AccordionItem>
+
+              <AccordionItem id="EnMNB3" title="3. Implementation Phases (Milestones)" borderColor="#64b5f6" borderWidth="4px" spacing="mb-2">
+                <ol class="mb-0">
+                  <li><strong>An &ldquo;offer&rdquo; to MNB:</strong> Hungarian National Bank not accepted OUR first offer... But - we may give offers WORLDWIDE (!) from now an.</li>
+                  <li><strong>Phase &ldquo;Genesis&rdquo; (The Root):</strong> Activation of the Merlin Node at the Iceberg Source. Establishment of the network consensus rules.</li>
+                  <li><strong>Phase &ldquo;Connectivity&rdquo;:</strong> Onboarding domestic financial institutions and Central Banks as dedicated Node operators.</li>
+                  <li><strong>Phase &ldquo;Circulation&rdquo;:</strong> Issuance of the first-generation Cyberforint (CYF) on the distributed ledger.</li>
+                </ol>
+              </AccordionItem>
+
+              <AccordionItem id="EnMNB4" title="4. Statement of Intent (The Decentralized Root)" borderColor="#42a5f5" borderWidth="4px" spacing="mb-2">
+                <p class="mb-0"><em>&ldquo;Systemic stability is not derived from coercion, but from the mathematical integrity of the code. MNB4MNB does not seek to dominate the market; it seeks to provide the resilient backbone upon which a modern distributed economy can securely operate in the 21st century.&rdquo;</em></p>
+              </AccordionItem>
+            </Accordion>
+          </AccordionItem>
+        </Accordion>
+      </>
+    )
+  }
+</BaseLayout>

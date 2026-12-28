@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../Accordion.astro';
+import AccordionItem from '../AccordionItem.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isHu = locale === 'hu';
+---
+
+<BaseLayout title="Zsozso-Pre-History" locale={locale}>
+  {
+    isHu ? (
+      <>
+        <h3>Vortexledger történet és fejlődés</h3>
+        <Accordion id="historyAccordion">
+          <AccordionItem id="Hu2011" title="2011: A Genesis és a Bitcoin felismerése" borderColor="#b3e5fc">
+            <p>Egy svájci út után találtam rá a Bitcoinra. Sejtettem, hogy a támadott offshore megoldásokat valami új váltja fel. Ausztriában élő családfőként 3000 EUR-t fektettem Bitcoinba és bányászgépekbe, hogy alaposan megismerjem a technikát.</p>
+            <ul class="mb-0">
+              <li>Megismertem a Namecoin-t és a Litecoin-t.</li>
+              <li><strong>Greencoin:</strong> Elkezdtem kritizálni a PoW (Proof of Work) pazarlását. <a href="https://bitcointalk.org/index.php?topic=54222.0" target="_blank">Bitcointalk thread itt.</a></li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem id="HuAltcoins" title="NXT, NEM és a Horizon (Az észt kísérlet)" borderColor="#90caf9">
+            <p>Részt vettem az első 100% Greencoin (PoS) projektekben:</p>
+            <ul class="mb-0">
+              <li><strong>NXT:</strong> Egy nagyszerű közösség születése, amiből ezer kis coin ágazott el.</li>
+              <li><strong>NEM (New Economy Movement):</strong> Meghatározó stake-emet később IOTA-ba forgattam.</li>
+              <li><strong>Horizon (NXT klón):</strong> Saját node-ot futtattam az észt állam blockchain-alapú jegyzői kísérletében (5% stake).</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem
+            id="HuIOTA"
+            title="IOTA Founding Era - Az M2M alapjai"
+            borderColor="#64b5f6"
+            badge={{ text: 'Mérföldkő', variant: 'info', position: 'before' }}
+          >
+            <p>Az IOTA Foundation (IF) egyik alapító tagja voltam (ifinta néven) olyan partnerek mellett, mint a <strong>Microsoft, Deutsche Bank, Porsche, VW és a Bosch</strong>.</p>
+            <p class="mb-0">Ez a projekt a robotok és drónok fizetési eszköze lett volna (DAG technológia). Bár később kiléptem belőle, az indulási évekről egyedi technikai backup-ot őrzök. Itt kristályosodott ki a jövőképem a gép-gép közötti gazdaságról.</p>
+          </AccordionItem>
+
+          <AccordionItem id="HuInnovation" title="Curtly, Byteball és az első RWA tokenek" borderColor="#42a5f5">
+            <ul class="mb-0">
+              <li><strong>Curtly:</strong> A "kurta" blokklánc ötlete – ne tároljuk az egészet, csak az utolsó egy évet.</li>
+              <li><strong>Byteball (OByte):</strong> Itt bocsátottam ki az <a href="https://asset.obyte.app/#!/assets/2z36V1HUNmvFedu9PH0I3SzCd+TjOhXZCijrIYWbA5w=" target="_blank"><strong>EMERALD</strong></a>-ot, az egyik első RWA (Real World Asset) fedezetű tokent, és a <a href="https://asset.obyte.app/#!/assets/oF9wmH31QDL~2FVXppOJ9mHISrvcdJQ1rqU+Jv8GRQH84=" target="_blank"><strong>CHARM</strong></a>-ot az online aukciósházak számára.</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem
+            id="HuSpace"
+            title="Vortexledger: 3+D, NASA és a Titán - az ÉLET alapjai"
+            borderColor="#2196f3"
+            badge={{ text: 'Mérföldkő', variant: 'info', position: 'before' }}
+          >
+            <p><strong>Vortexledger</strong> (LinkedIn-en fenn az első poszt – egy újabb kritikája a Bitcoinnak). Ez PÉNZ :) tehát marad az általános egyenértékes szintjén, míg azt állítom, hogy a cserekereskedelem jobb volt. 50.000 évet írtam, az picit túlzás, de ez jött akkor az eszembe – úgysem tudjuk, mikortól van emberiség és mikortól van pénzfizetés. Az elv a lényeges. A mai technikával és ennyi tickerrel, mint ami létezik, megoldható lehet a cserekereskedelem reformja. A ZSOZSO egy lépés efelé – az elosztott jegybankra tett második kísérletem (CYBERFORINT elosztott kibocsátása/égetése), One use payment system (the development), Multi use payment system (for the support and more).</p>
+            <p>Itt rádöbbenek az élet fizetési rendszerére a Földön és esetlegesen a Szaturnusz Titán nevű holdján. A víz mint fizetési eszköz. Oxigén (aerob élet, anaerob bacik mutatóba) vagy Metán (anaerob élet? civilizáció?) légkörrel.</p>
+            <ul class="mb-0">
+              <li>Beleérzek a 3+D jelentőségébe a világűr kapcsán. Forkolom az OpenSCAD-ot: <strong>OpenSC4D</strong>. A Szaturnusz gyűrűrendszerének egy magyarázata lehet két 3D tér metszési síkja. Két világ találkozik? A gateway? Érdekes lehetőségek, magyaráznak pár „apróságot" életünkből.</li>
+              <li>Rádöbbenek, hogy 4D-ben a Földünk is nézhet ki másképp – egyáltalán nincs információnk még egy rakat dologról. Gravitáció. Sötét anyag… Mi lesz a fotonnal, ha megáll? Vagy örökké szalad tovább, tehát örökmozgó ez a részecske? Kérdésözön keletkezik bennem.</li>
+              <li>Apropó szupernóva, fekete lyuk… Mi van, ha szupernóva esetén a csillag 3D tere „kilyukad" egy új irányban, és ott egy (ősrobbanással) új 3D tér születik? Több univerzum lehetséges?</li>
+              <li>Fantáziálok arról, hogy mi lenne, ha egy 4D-s rudat (szegecset) átdugnánk egy másik 3D térbe. Ott mit látnának? Egy gömb nőne ott egyre nagyobbra a semmiből… A sok kavicska a Szaturnusz körül?</li>
+              <li>Megjegyzem az X-en, hogy az élet megtalálható lehet a <strong>Vénusz magaslégkörében</strong> – és arra repül egy szonda és meg is méri. Kapom pár nap múlva a mérési eredményt egy NASA-cikkben és más újságokban. Van jel az életre.</li>
+              <li>Posztolom, hogy lehetne az életet más csillagrendszerekben a <strong>Kuiper-öv</strong> alapján keresni, merthogy valahol a csillagig csak van olyan bolygó, ahol víz folyik – és indul kicsit később minderre egy nemzetközi kutatás. Egyes újságírók próbálnak elérni LinkedIn-en, Bill Gates rövid ideig követőm ott – sokak megdöbbenésére.</li>
+              <li><em>„2019/2020 Happy New Year for anaerob bacterias!"</em> – Posztom több szociális médián, amit meg is értenek sokan. Bill Gates előhúzza (?) könyvét a „dekarbonizációról". Örülök. Megoldják a felmelegedést. A Covid-os idők jönnek.</li>
+              <li>A napokban értesültem, hogy a <strong>NASA tervez leszállást robottal a Titánon</strong> :D Sok sikert. Nehogy úgy járjanak, mint Ikarosz :D mi meg mint a Bábel tornyának építői :D</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem id="HuStellar" title="Jelen: Stellar Soroban & ZSOZSO" borderColor="#1e88e5">
+            <p>A Stellar hálózatot találtam a legalkalmasabbnak az <strong>Elosztott Jegybank</strong> vízióm megvalósítására. Jelenleg Rust-alapú Soroban smart contract-okat és PWA appokat fejlesztek (Dioxus, GUNdb).</p>
+            <div class="alert-dark-box mb-0">
+              <strong>ZSOZSO (Zs):</strong> Utility token a fejlesztéshez.<br />
+              <strong>CYBERFORINT (CYF):</strong> Az új típusú elosztott deviza-technológia tesztje.
+            </div>
+          </AccordionItem>
+
+          <AccordionItem
+            title="A jövő: ZSOZSO más blockláncokon is, mint például az Cardano/ADA (a Midnight Network-ön keresztül), PI!, IOTA!? (ellenőrzés alatt), ..."
+            borderColor="#1565c0"
+            disabled={true}
+          />
+        </Accordion>
+      </>
+    ) : (
+      <>
+        <h3>Vortexledger History &amp; Evolution</h3>
+        <Accordion id="historyAccordion">
+          <AccordionItem id="En2011" title="2011: The Genesis and the Discovery of Bitcoin" borderColor="#b3e5fc">
+            <p>After a trip to Switzerland I discovered Bitcoin. I suspected that something new would replace the attacked offshore solutions. As a family man living in Austria, I invested 3,000 EUR in Bitcoin and mining hardware to thoroughly understand the technology.</p>
+            <ul class="mb-0">
+              <li>I got to know Namecoin and Litecoin.</li>
+              <li><strong>Greencoin:</strong> I started criticizing the waste of PoW (Proof of Work). <a href="https://bitcointalk.org/index.php?topic=54222.0" target="_blank">Bitcointalk thread here.</a></li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem id="EnAltcoins" title="NXT, NEM and Horizon (The Estonian Experiment)" borderColor="#90caf9">
+            <p>I participated in the first 100% Greencoin (PoS) projects:</p>
+            <ul class="mb-0">
+              <li><strong>NXT:</strong> The birth of a great community, from which a thousand small coins branched off.</li>
+              <li><strong>NEM (New Economy Movement):</strong> I later rotated my significant stake into IOTA.</li>
+              <li><strong>Horizon (NXT clone):</strong> I ran my own node in the Estonian state's blockchain-based notary experiment (5% stake).</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem
+            id="EnIOTA"
+            title="IOTA Founding Era – The Foundations of M2M"
+            borderColor="#64b5f6"
+            badge={{ text: 'Milestone', variant: 'info', position: 'before' }}
+          >
+            <p>I was one of the founding members of the IOTA Foundation (IF) (as ifinta) alongside partners such as <strong>Microsoft, Deutsche Bank, Porsche, VW and Bosch</strong>.</p>
+            <p class="mb-0">This project was meant to become the payment instrument for robots and drones (DAG technology). Although I later left, I keep a unique technical backup of the early years. This is where my vision of the machine-to-machine economy crystallized.</p>
+          </AccordionItem>
+
+          <AccordionItem id="EnInnovation" title="Curtly, Byteball and the First RWA Tokens" borderColor="#42a5f5">
+            <ul class="mb-0">
+              <li><strong>Curtly:</strong> The idea of a "short" blockchain — don't store the whole thing, only the last year.</li>
+              <li><strong>Byteball (OByte):</strong> Here I issued <a href="https://asset.obyte.app/#!/assets/2z36V1HUNmvFedu9PH0I3SzCd+TjOhXZCijrIYWbA5w=" target="_blank"><strong>EMERALD</strong></a>, one of the first RWA (Real World Asset) backed tokens, and <a href="https://asset.obyte.app/#!/assets/oF9wmH31QDL~2FVXppOJ9mHISrvcdJQ1rqU+Jv8GRQH84=" target="_blank"><strong>CHARM</strong></a> for online auction houses.</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem
+            id="EnSpace"
+            title="Vortexledger: 3+D, NASA and Titan – the Foundations of LIFE"
+            borderColor="#2196f3"
+            badge={{ text: 'Milestone', variant: 'info', position: 'before' }}
+          >
+            <p><strong>Vortexledger</strong> (the first post is still up on LinkedIn — yet another critique of Bitcoin). This is MONEY :) so it stays at the level of a general equivalent, while I argue that barter trade was better. I wrote 50,000 years — a bit of an exaggeration, but that's what came to mind, and we don't really know when humanity began or when money-based payment started. The principle is what matters. With today's technology and as many tickers as exist, reforming barter trade may be feasible. ZSOZSO is a step in that direction — my second attempt at a distributed central bank (CYBERFORINT distributed minting/burning), One use payment system (the development), Multi use payment system (for the support and more).</p>
+            <p>This is where I realized the payment system of life on Earth and possibly on Saturn's moon Titan. Water as a medium of exchange. An atmosphere of Oxygen (aerobic life, with anaerobic bacteria as a footnote) or Methane (anaerobic life? civilization?).</p>
+            <ul class="mb-0">
+              <li>I delved into the significance of 3+D in the context of outer space. I forked OpenSCAD: <strong>OpenSC4D</strong>. An explanation for Saturn's ring system could be the intersection plane of two 3D spaces. Two worlds meeting? The gateway? Interesting possibilities that explain a few "little things" about our lives.</li>
+              <li>I realized that in 4D our Earth might look different — we simply have no information about a lot of things yet. Gravity. Dark matter… What happens to a photon when it stops? Or does it run forever, making it a perpetual motion particle? A flood of questions arose in me.</li>
+              <li>Speaking of supernovae, black holes… What if during a supernova the star's 3D space "punctures" in a new direction, and a new 3D space is born there (with a big bang)? Could multiple universes exist?</li>
+              <li>I fantasized about what would happen if we pushed a 4D rod (rivet) through into another 3D space. What would they see there? A sphere growing larger and larger out of nothing… The many pebbles around Saturn?</li>
+              <li>I noted on X that life might be found in the <strong>upper atmosphere of Venus</strong> — and a probe flew there and measured it. Days later I got the measurement results in a NASA article and other papers. There are signs of life.</li>
+              <li>I posted that life in other star systems could be searched for based on the <strong>Kuiper Belt</strong>, since somewhere between there and the star there must be a planet where water flows — and shortly after, an international research effort was launched. Some journalists tried to reach me on LinkedIn, Bill Gates briefly followed me there — to many people's surprise.</li>
+              <li><em>"2019/2020 Happy New Year for anaerob bacterias!"</em> — My post on multiple social media platforms, which many people understood. Bill Gates pulled out (?) his book on "decarbonization". Great. They'll solve global warming. The Covid era arrived.</li>
+              <li>Just recently I learned that <strong>NASA is planning a robot landing on Titan</strong> :D Good luck. Let's hope they don't end up like Icarus :D and we like the builders of the Tower of Babel :D</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem id="EnStellar" title="Present: Stellar Soroban & ZSOZSO" borderColor="#1e88e5">
+            <p>I found the Stellar network to be the most suitable for realizing my <strong>Distributed Central Bank</strong> vision. Currently I develop Rust-based Soroban smart contracts and PWA apps (Dioxus, GUNdb).</p>
+            <div class="alert-dark-box mb-0">
+              <strong>ZSOZSO (Zs):</strong> Utility token for development.<br />
+              <strong>CYBERFORINT (CYF):</strong> Test of a new type of distributed currency technology.
+            </div>
+          </AccordionItem>
+
+          <AccordionItem
+            title="The Future: ZSOZSO on other blockchains too, such as Cardano/ADA (through Midnight Network!), PI!, IOTA!? (check in progress), ..."
+            borderColor="#1565c0"
+            disabled={true}
+          />
+        </Accordion>
+      </>
+    )
+  }
+</BaseLayout>

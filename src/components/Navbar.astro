@@ -1,8 +1,8 @@
 ---
 import {
   LOCALES,
-  NAV_ITEMS,
   getLocalePath,
+  getNavItems,
   parseRoute,
   type Locale,
 } from '../i18n/routes';
@@ -16,6 +16,7 @@ const parsed = parseRoute(Astro.url.pathname);
 const locale: Locale = Astro.props.currentLocale ?? parsed.locale;
 const slug: string = Astro.props.currentSlug ?? parsed.slug;
 const switchSlug = slug === '404' ? '' : slug;
+const navItems = getNavItems(locale);
 ---
 
 <nav
@@ -27,7 +28,7 @@ const switchSlug = slug === '404' ? '' : slug;
 >
   <div class="flex flex-wrap items-center">
     {
-      NAV_ITEMS.map((item) => {
+      navItems.map((item) => {
         const isActive = item.slug === slug;
         if (isActive) {
           return (

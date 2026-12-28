@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../Accordion.astro';
+import AccordionItem from '../AccordionItem.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isHu = locale === 'hu';
+---
+
+<BaseLayout title="Zsozso-Timeline" locale={locale}>
+  {
+    isHu ? (
+      <>
+        <h3>Idővonal</h3>
+        <Accordion id="timelineAccordion" variant="timeline">
+          <AccordionItem
+            id="Hu2024Q1"
+            title="2024 Q1"
+            borderColor="#b3e5fc"
+            badge={{ text: 'KÉSZ', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              A fejlesztés elindítása, a weboldal elkészítése, a tokenek kibocsátása, a whitepaper első verziójának megírása, a kereskedés elindítása és az alapközösség felépítése.
+            </Fragment>
+            <p class="mb-0">Állapot: <b>KÉSZ</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="Hu2024Q2"
+            title="2024 Q2- 2025 december"
+            borderColor="#90caf9"
+            badge={{ text: 'KÉSZ', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              A fejlesztés és a közösségépítés folytatása (kétféle airdrop... <a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/hungary/comments/1cdtg80/crypto_megh%C3%ADv%C3%B3t_osztott_valaki_a_mai_t%C3%BCntet%C3%A9sen/">emberek Magyarországon</a> és influenszerek).
+            </Fragment>
+            <p class="mb-0">Állapot: <b>KÉSZ</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="Hu2024June"
+            title="2024 június - 2025 december"
+            borderColor="#64b5f6"
+            badge={{ text: 'KÉSZ', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              Ugyanazok a feladatok, mint 2024 Q2-ben, de világszerte megszólítva az embereket és az influenszereket.
+            </Fragment>
+            <p class="mb-0">Állapot: <b>KÉSZ</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="Hu2026Jan"
+            title="2026 január"
+            borderColor="#42a5f5"
+            badge={{ text: 'KÉSZ', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              A fejlesztés folytatása. A bsky.social használata hivatalos oldalként. Az X-fiók elhagyása... A Jéghegy Protokoll közzététele.
+            </Fragment>
+            <p class="mb-0">Állapot: <b>KÉSZ</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="Hu2026Q1"
+            title="2026 Q1-"
+            borderColor="#2196f3"
+            badge={{ text: 'FOLYAMATBAN', variant: 'info-dark', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              A fejlesztés folytatása. A rendszerteszt elindult...
+            </Fragment>
+            <p class="mb-0">Állapot: <b>FOLYAMATBAN</b></p>
+          </AccordionItem>
+
+          <AccordionItem title="folytatás következik..." borderColor="#1565c0" disabled={true} />
+        </Accordion>
+      </>
+    ) : (
+      <>
+        <h3>Timeline</h3>
+        <Accordion id="timelineAccordion" variant="timeline">
+          <AccordionItem
+            id="En2024Q1"
+            title="2024 Q1"
+            borderColor="#b3e5fc"
+            badge={{ text: 'DONE', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              Start the development, develop the homepage, issuing the tokens, write the first version of the whitepaper, start the trading and build a base community.
+            </Fragment>
+            <p class="mb-0">Status: <b>DONE</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="En2024Q2"
+            title="2024 Q2- 2025 December"
+            borderColor="#90caf9"
+            badge={{ text: 'DONE', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              Continue the development, and continue to build the community (two kind of airdrop... <a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/hungary/comments/1cdtg80/crypto_megh%C3%ADv%C3%B3t_osztott_valaki_a_mai_t%C3%BCntet%C3%A9sen/">people in hungary</a> &amp; influencers).
+            </Fragment>
+            <p class="mb-0">Status: <b>DONE</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="En2024June"
+            title="2024 Juni- 2025 December"
+            borderColor="#64b5f6"
+            badge={{ text: 'DONE', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              The same tasks as in 2024 Q2, but targeting people around the world &amp; influencers around the world.
+            </Fragment>
+            <p class="mb-0">Status: <b>DONE</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="En2026Jan"
+            title="2026 January"
+            borderColor="#42a5f5"
+            badge={{ text: 'DONE', variant: 'success', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              Continue the development. Use bsky.social as official page. Drop the X account... Publish the Iceberg Protocol.
+            </Fragment>
+            <p class="mb-0">Status: <b>DONE</b></p>
+          </AccordionItem>
+
+          <AccordionItem
+            id="En2026Q1"
+            title="2026 Q1-"
+            borderColor="#2196f3"
+            badge={{ text: 'IN PROGRESS', variant: 'info-dark', position: 'after' }}
+            teaserMode="timeline"
+          >
+            <Fragment slot="teaser">
+              Continue the development. System-test started...
+            </Fragment>
+            <p class="mb-0">Status: <b>IN PROGRESS</b></p>
+          </AccordionItem>
+
+          <AccordionItem title="to be continued..." borderColor="#1565c0" disabled={true} />
+        </Accordion>
+      </>
+    )
+  }
+</BaseLayout>
